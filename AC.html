@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérhígító-ellenőrző</title>
+<meta name="claude:search" content="Magyar nyelvű vérhígító-ellenőrző weboldal egészségügyi dolgozóknak. Gyógyszerlistát lehet bemásolni, és az oldal megjelöli vércsepp emojival azokat a készítményeket, amelyek vérhígítók, a hatóanyaggal együtt. Alatta a teljes, ABC sorrendű, kereshető vérhígító-lista található. Fehér-vörös, gyógyszercímkére emlékeztető kinézet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140608);--ink:light-dark(#141010,#f6eeee);--red:#b0001e;--redk:light-dark(#b0001e,#ff5a6e);--pink:light-dark(#ffe0e5,#3a0d15);--amber:light-dark(#fff0d6,#3a2a0a);--line:light-dark(#e7dcdc,#3a2226);--mut:light-dark(#6b5c5e,#bba9ab);--card:light-dark(#fbf7f7,#1d0b0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--redk);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,52px)}
+header p{margin:6px 0 0;max-width:60ch;opacity:.92}
+header nav{display:flex;gap:8px;flex-wrap:wrap}
+header nav a{color:#fff;font-weight:600;text-decoration:none;border:2px solid #fff;border-radius:10px;padding:9px 16px}
+header nav a:hover{background:#fff;color:var(--red)}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Vérhígító-ellenőrző</h1>
+   <p>Másolja be a beteg gyógyszereit soronként. A vérhígítók mögé 🩸 kerül a hatóanyaggal együtt.</p>
+  </div>
+  <nav><a href="#ellenorzo">Ellenőrző</a><a href="#lista">Teljes lista</a></nav>
+ </div>
+</header>
+
+<style>
+#ellenorzo .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.pane{display:flex;flex-direction:column;gap:12px}
+.pane h2{font-size:22px}
+textarea{width:100%;min-height:340px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.6;resize:vertical}
+textarea:focus{border-color:var(--redk);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:13px;color:var(--mut)}
+#out{list-style:none;margin:0;padding:0;border:2px solid var(--line);border-radius:12px;min-height:340px;background:var(--card);overflow:hidden}
+#out li{padding:10px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#out li:last-child{border-bottom:0}
+#out li.v{background:var(--pink);font-weight:600}
+#out li.r{background:var(--amber)}
+#out li .i{font-weight:400;color:var(--mut)}
+#out li.empty{color:var(--mut);border:0}
+#sum{display:flex;gap:10px;flex-wrap:wrap}
+#sum span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+#sum span.v{background:var(--pink);border-color:transparent;color:var(--redk)}
+#sum span.r{background:var(--amber);border-color:transparent}
+</style>
+<section class="band" id="ellenorzo">
+ <div class="wrap">
+  <div class="pane">
+   <h2>Gyógyszerlista</h2>
+   <label for="inp" class="note">Soronként egy gyógyszer, úgy, ahogy a dobozon vagy a recepten áll. Kis- és nagybetű, ékezet, hatáserősség nem számít.</label>
+   <textarea id="inp" spellcheck="false"></textarea>
+   <div class="row">
+    <button class="pri" id="go">Ellenőrzés</button>
+    <button id="clr">Törlés</button>
+    <span class="note" id="ex">A mezőben példa lista van.</span>
+   </div>
+  </div>
+  <div class="pane">
+   <h2>Eredmény</h2>
+   <div id="sum"></div>
+   <ul id="out"></ul>
+   <div class="row">
+    <button id="cp">Eredmény másolása</button>
+    <span class="note" id="cpm" role="status"></span>
+   </div>
+   <p class="note">🩸 = vérhígító · ⚠️ = vérzékenységet fokozhat (nem vérhígító, de vérhígítóval együtt fokozza a vérzési kockázatot)</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#lista{background:var(--card);border-top:1px solid var(--line)}
+#lista h2{font-size:clamp(26px,3.5vw,38px)}
+#lista .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+#q{width:min(100%,420px);min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px}
+#q:focus{border-color:var(--redk);outline:none}
+table{width:100%;border-collapse:collapse;background:var(--bg)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;background:var(--bg)}
+td:first-child{font-weight:600}
+.b{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.b.v{background:var(--pink);color:var(--redk)}
+.b.r{background:var(--amber)}
+#cnt{color:var(--mut)}
+</style>
+<section class="band" id="lista">
+ <div class="wrap">
+  <div class="top">
+   <div><h2>Teljes lista</h2><div id="cnt"></div></div>
+   <input id="q" type="search" placeholder="Keresés név, hatóanyag vagy ATC szerint" aria-label="Keresés a listában">
+  </div>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Készítmény</th><th>Hatóanyag</th><th>Besorolás</th><th>Csoport</th><th>ATC</th><th>Hatáserősség / forma</th></tr></thead>
+    <tbody id="tb"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer p{margin:0 0 8px;max-width:90ch;font-size:14px;color:var(--mut)}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <p>Forrás: borgyogyasz.at/kodliget gyógyszer-adatbázis (ATC B01A antitrombotikus szerek és az acetilszalicilsav-tartalmú készítmények), állapot: 2026. december 12. Nem szerepelnek: NSAID fájdalomcsillapítók, SSRI/SNRI antidepresszánsok, étrend-kiegészítők, bőrre kenhető heparinos gélek.</p>
+  <p>Tájékoztató célú segédeszköz. Ha egy készítmény nincs a listán, az nem zárja ki biztosan a vérhígító hatást: kérdéses esetben ellenőrizze a betegtájékoztatót, vagy kérdezze meg a kezelőorvost vagy a gyógyszerészt.</p>
+ </div>
+</footer>
+
+<script>
+{
+const D=[["ABOXOMA", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["ACIZALEP", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "75 mg gyomornedv-ellenálló filmtabletta"], ["ACLOTIN", "ticlopidine", "V", "Thrombocyta-aggregáció gátló", "B01AC05", "tiklopidin", "250 mg filmtabletta"], ["ACTILYSE", "alteplase", "V", "Trombolitikum (vérrögoldó)", "B01AD02", "alteplaz", "por és oldószer inj./inf."], ["ADZYNMA", "rADAMTS13", "V", "Egyéb antitrombotikus szer", "B01AD13", "rADAMTS13", "500, 1500 NE por és oldószer inj."], ["AGGRASTAT", "tirofiban", "V", "Thrombocyta-aggregáció gátló", "B01AC17", "tirofiban", "0,25 mg/ml koncentrátum infúzióhoz"], ["ALKA-SELTZER", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "324 mg pezsgőtabletta"], ["ANTACLAST", "cilostazol", "V", "Thrombocyta-aggregáció gátló", "B01AC23", "cilosztazol", "100 mg tabletta"], ["ANTITHROMBIN III BAXALTA", "antithrombin III", "V", "Véralvadásgátló (antikoaguláns)", "B01AB02", "antitrombin III", "500 NE, 1000 NE por és oldószer inj./inf."], ["APIXABAN ACCORD", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN GEDEON RICHTER", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN GRINDEKS", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN ONKOGEN", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN ORION", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN SANDOZ", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN STADA", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN SUPREMEX", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN TEVA", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN VIATRIS", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["APIXABAN VIATRIS PHARMA", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["ARIXTRA", "fondaparinux sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AX05", "fondaparinux", "1,5; 2,5; 5; 7,5; 10 mg előretöltött fecskendő"], ["ASA KRKA", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "75, 100, 160 mg gyomornedv-ellenálló tabletta"], ["ASA PHARMAVIT", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "75, 100 mg gyomornedv-ellenálló tabletta"], ["ASA PROTECT PHARMAVIT", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "100 mg gyomornedv-ellenálló filmtabletta"], ["ASACTAL", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "100 mg gyomornedv-ellenálló tabletta"], ["ASPICONT", "acetylsalicylic acid; caffeine", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA51", "acetilszalicilsav + koffein", "500/50 mg tabletta"], ["ASPIRIN", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "500 mg tabletta"], ["ASPIRIN COMPLEX", "acetylsalicylic acid; pseudoephedrine", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01 / R01BA02", "acetilszalicilsav + pszeudoefedrin", "500/30 mg granulátum"], ["ASPIRIN COMPLEX FORRÓ ITAL", "acetylsalicylic acid; pseudoephedrine hydrochloride", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01 / R01BA02", "acetilszalicilsav + pszeudoefedrin", "500/30 mg granulátum"], ["ASPIRIN EFFECT", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "500 mg szájban diszpergálódó granulátum"], ["ASPIRIN PLUS C", "acetylsalicylic acid; ascorbic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA51", "acetilszalicilsav + C-vitamin", "pezsgőtabletta"], ["ASPIRIN PLUS C FORTE", "acetylsalicylic acid; ascorbic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA51", "acetilszalicilsav + C-vitamin", "800/480 mg pezsgőtabletta"], ["ASPIRIN PROTECT", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "100 mg gyomornedv-ellenálló bevont tabletta"], ["ASPIRIN ULTRA", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "500 mg bevont tabletta"], ["ASPIRIN ULTRA FORTE", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "1000 mg bevont tabletta"], ["ASPREVIN", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "100 mg gyomornedv-ellenálló bevont tabletta"], ["ASTRIX", "acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC06", "acetilszalicilsav", "100 mg gyomornedv-ellenálló kemény kapszula"], ["ATENATIV", "antithrombin III", "V", "Véralvadásgátló (antikoaguláns)", "B01AB02", "antitrombin III", "50 NE/ml por és oldószer inf./inj."], ["ATIRABO", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["ATIXARSO", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["AVOCLOD", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["BAXIREN", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["BEWIM", "prasugrel", "V", "Thrombocyta-aggregáció gátló", "B01AC22", "prazugrel", "10 mg filmtabletta"], ["BILOBIL", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "40 mg kemény kapszula"], ["BILOBIL FORTE", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "80 mg kemény kapszula"], ["BILOBIL INTENSE", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "120 mg kemény kapszula"], ["BRILIQUE", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["CABLIVI", "caplacizumab", "V", "Egyéb antitrombotikus szer", "B01AX07", "kaplacizumab", "10 mg por és oldószer inj."], ["CAGLUEN", "edoxaban tosylate monohydrate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["CEPROTIN", "Protein C", "V", "Egyéb antitrombotikus szer", "B01AD12", "protein C", "500, 1000 NE por és oldószer inj."], ["CHINOTAL", "pentoxifylline", "R", "Perifériás értágító", "C04AD03", "pentoxifyllin", "100 mg inj.; 400, 600 mg retard tabletta"], ["CILOSTAZOL-TEVA", "cilostazol", "V", "Thrombocyta-aggregáció gátló", "B01AC23", "cilosztazol", "100 mg tabletta"], ["CILOZEK", "cilostazol", "V", "Thrombocyta-aggregáció gátló", "B01AC23", "cilosztazol", "50, 100 mg tabletta"], ["CLEXANE", "enoxaparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB05", "enoxaparin", "2000, 4000, 6000, 8000, 10 000 NE előretöltött fecskendő; 30 000 NE/3 ml többadagos inj."], ["CLEXANE FORTE", "enoxaparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB05", "enoxaparin", "12 000, 15 000 NE előretöltött fecskendő"], ["CLOPIDEP", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL ACTAVIS", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL HCS", "clopidogrel hydrochloride", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL KRKA", "clopidogrel hydrochloride", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL KRKA D.D.", "clopidogrel hydrochloride", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL RATIOPHARM", "clopidogrel bisulfate", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL TAD", "clopidogrel hydrochloride", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL TAW PHARMA", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL TEVA", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL VIATRIS", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL ZENTIVA", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75, 300 mg filmtabletta"], ["CLOPIDOGREL-DEMO", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["CLOPIDOGREL/ACETYLSALICYLIC ACID ZENTIVA", "clopidogrel; acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC30", "klopidogrél + acetilszalicilsav", "75/75, 75/100 mg filmtabletta"], ["DABIGATRAN ETEXILATE ACCORD", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DABIGATRAN ETEXILATE LABORATORIOS LICONSA", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DABIGATRAN ETEXILATE SANDOZ", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "110, 150 mg kemény kapszula"], ["DABIGATRAN ETEXILATE TEVA", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DABIGATRAN SANEXCEL", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DABIGATRÁN-ETEXILÁT STADA", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DANENGO", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DAROXOMB", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DAXANLO", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula"], ["DEFITELIO", "defibrotide", "V", "Egyéb antitrombotikus szer", "B01AX01", "defibrotid", "80 mg/ml koncentrátum infúzióhoz"], ["DELIANDA", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["DISGREN", "triflusal", "V", "Thrombocyta-aggregáció gátló", "B01AC18", "triflusal", "300 mg kemény kapszula"], ["DOVEQUA", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["DUOPLAVIN", "clopidogrel; acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC30", "klopidogrél + acetilszalicilsav", "75/75, 75/100 mg filmtabletta"], ["ECUGRA", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["EDOXABAN ACCORD", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABÁN DOC", "edoxaban tosylate monohydrate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN GALENIKA", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "30, 60 mg filmtabletta"], ["EDOXABAN PHAROS", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN SANDOZ", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "30, 60 mg filmtabletta"], ["EDOXABAN STADA", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN TAD", "edoxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN TEVA", "edoxaban tosylate monohydrate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN VIATRIS", "edoxaban tosylate monohydrate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EDOXABAN ZENTIVA", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["EFIENT", "prasugrel", "V", "Thrombocyta-aggregáció gátló", "B01AC22", "prazugrel", "5, 10 mg filmtabletta"], ["EGITROMB", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["ELIQUIS", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta; 0,15–2 mg granulátum (gyermek)"], ["ELISKARDIA", "prasugrel", "V", "Thrombocyta-aggregáció gátló", "B01AC22", "prazugrel", "5, 10 mg filmtabletta"], ["EMBAVI", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["ENOXAPARIN LEDRAXEN", "enoxaparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB05", "enoxaparin", "2000, 4000, 6000, 8000, 10 000 NE előretöltött fecskendő"], ["EPTIFIBATIDE ACCORD", "eptifibatide", "V", "Thrombocyta-aggregáció gátló", "B01AC16", "eptifibatid", "0,75 mg/ml infúzió; 2 mg/ml injekció"], ["EPTIFIBATIDE ROMPHARM", "eptifibatide", "V", "Thrombocyta-aggregáció gátló", "B01AC16", "eptifibatid", "0,75 mg/ml infúzió; 2 mg/ml injekció"], ["EVOXYR", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["FRAXIPARINE", "nadroparin calcium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB06", "nadroparin", "2850, 3800, 5700, 7600, 9500 NE előretöltött fecskendő"], ["FRAXODI", "nadroparin calcium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB06", "nadroparin", "11 400, 15 200, 19 000 NE előretöltött fecskendő"], ["GINKGO BILOBA BÉRES", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "240 mg kemény kapszula"], ["GREPID", "clopidogrel besilate", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["HEPARIBENE Na", "heparin", "V", "Véralvadásgátló (antikoaguláns)", "B01AB01", "heparin", "25 000 NE oldatos injekció"], ["HEPARIN GALENIKA", "Heparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB01", "heparin", "5000 NE/ml oldatos injekció"], ["HEPAXANE", "enoxaparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB05", "enoxaparin", "2000, 4000, 6000, 8000, 10 000, 12 000, 15 000 NE előretöltött fecskendő"], ["ILOMEDIN", "iloprost", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC11", "iloproszt", "20 µg/ml koncentrátum infúzióhoz"], ["INHIXA", "enoxaparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB05", "enoxaparin", "2000–15 000 NE előretöltött fecskendő; 30 000, 50 000, 100 000 NE többadagos"], ["INTEGRILIN", "eptifibatide", "V", "Thrombocyta-aggregáció gátló", "B01AC16", "eptifibatid", "2 mg/ml injekció"], ["ISCOVER", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75, 300 mg filmtabletta"], ["KALMOPYRIN", "acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA01", "acetilszalicilsav", "500 mg tabletta"], ["KARDATUXAN", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["KARDOGREL", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["KENGREXAL", "cangrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC25", "kangrelor", "50 mg por koncentrátumhoz"], ["KERBERAN", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["KLOPIDOGREL/ACETILSZALICILSAV VIATRIS", "clopidogrel; acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC30", "klopidogrél + acetilszalicilsav", "75/75, 75/100 mg filmtabletta"], ["KOGAVANT", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["KRUSAXYL", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["KYBERNIN", "antithrombin III", "V", "Véralvadásgátló (antikoaguláns)", "B01AB02", "antitrombin III", "50 NE/ml por és oldószer inj./inf."], ["KYMBEK", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["LIXIANA", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["MARFARIN", "warfarin", "V", "Véralvadásgátló (antikoaguláns)", "B01AA03", "warfarin", "1 mg, 3 mg, 5 mg tabletta"], ["METALYSE", "tenecteplase", "V", "Trombolitikum (vérrögoldó)", "B01AD11", "tenekteplaz", "5000, 8000, 10 000 egység por inj."], ["MODYLAN", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["NOCLAUD", "cilostazol", "V", "Thrombocyta-aggregáció gátló", "B01AC23", "cilosztazol", "50, 100 mg tabletta"], ["OBLONELA", "edoxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["OMACOR", "omega-3-acid ethyl esters 90", "R", "Lipidcsökkentő", "C10AX06", "omega-3-sav-etilészterek", "1000 mg lágy kapszula"], ["PENTOXYL-EP", "pentoxifylline", "R", "Perifériás értágító", "C04AD03", "pentoxifyllin", "400 mg retard filmtabletta"], ["PLAGREL", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["PLATEGRA", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["PLAVIX", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75, 300 mg filmtabletta"], ["PRADAXA", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "75, 110, 150 mg kemény kapszula; 20–150 mg bevont granulátum"], ["PRASUGREL VIATRIS", "prasugrel", "V", "Thrombocyta-aggregáció gátló", "B01AC22", "prazugrel", "5, 10 mg filmtabletta"], ["PRUBDAQ", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["QYDAXER", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["QYDAXER DUO", "clopidogrel hydrogen sulfate; acetylsalicylic acid", "V", "Thrombocyta-aggregáció gátló", "B01AC30", "klopidogrél + acetilszalicilsav", "75/75 mg filmtabletta"], ["RAXIVANOL", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["RAZARXO", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["REMODULIN", "treprostinil", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC21", "treprosztinil", "1; 2,5; 5; 10 mg/ml infúzió"], ["RHEOTROMB", "urokinase", "V", "Trombolitikum (vérrögoldó)", "B01AD04", "urokináz", "500 000 NE por inj."], ["RIVAROXABAN ACCORD", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta; 15+20 mg kezdőcsomag"], ["RIVAROXABAN GRINDEKS", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["RIVAROXABAN KÉRI", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["RIVAROXABAN KOANAA", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg szájban diszpergálódó film"], ["RIVAROXABAN ONKOGEN", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["RIVAROXABAN ORION", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["RIVAROXABAN SANDOZ", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["RIVAROXABAN STADA", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta; 15, 20 mg kemény kapszula; kezdőcsomagok"], ["RIVAROXABAN SUPREMEX", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["RIVAROXABAN TEVA", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["RIVAROXABAN VIATRIS", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta; 15+20 mg kezdőcsomag"], ["RIVAROXABAN ZENTIVA", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "10, 15, 20 mg filmtabletta"], ["RIVAROXABAN/ASA SANDOZ", "rivaroxaban; acetylsalicylic acid", "V", "Véralvadásgátló (antikoaguláns)", "B01AF51", "rivaroxabán + acetilszalicilsav", "2,5/50 mg kemény kapszula"], ["ROTEAS", "edoxaban tosylate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["RUFIXALO", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["SYNCUMAR MITE", "acenocoumarol", "V", "Véralvadásgátló (antikoaguláns)", "B01AA07", "acenokumarol", "1 mg tabletta"], ["TABLETTA ANTIDOLORICA FoNo VIII. NATURLAND", "paracetamol; acetylsalicylic acid; caffeine; ethylmorphine hydrochloride", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA51", "paracetamol + acetilszalicilsav + koffein + etilmorfin", "tabletta"], ["TABLETTA ANTIDOLORICA FoNo VIII. PARMA", "ethylmorphine; paracetamol; caffeine; acetylsalicylic acid", "V", "Fájdalomcsillapító, acetilszalicilsav-tartalmú", "N02BA51", "paracetamol + acetilszalicilsav + koffein + etilmorfin", "tabletta"], ["TEBOFORTAN", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "40, 120 mg filmtabletta"], ["TEBOFORTAN FORTE", "ginkgo dry extract", "R", "Növényi gyógyszer", "N06DX02", "ginkgo biloba kivonat", "240 mg filmtabletta"], ["TELEXER", "dabigatran etexilate", "V", "Véralvadásgátló (antikoaguláns)", "B01AE07", "dabigatrán", "110, 150 mg kemény kapszula"], ["TICABRIL", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["TICAGRELOR HCS-BV", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["TICAGRELOR VIVANTA", "ticagrelor", "V", "Thrombocyta-aggregáció gátló", "B01AC24", "tikagrelor", "60, 90 mg filmtabletta"], ["TICLID", "ticlopidine", "V", "Thrombocyta-aggregáció gátló", "B01AC05", "tiklopidin", "250 mg filmtabletta"], ["TRENTAL", "pentoxifylline", "R", "Perifériás értágító", "C04AD03", "pentoxifyllin", "400 mg filmtabletta"], ["TREPROSTINIL TILLOMED", "treprostinil", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC21", "treprosztinil", "1; 2,5; 5; 10 mg/ml infúzió"], ["TREPULMIX", "treprostinil", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC21", "treprosztinil", "1; 2,5; 5; 10 mg/ml infúzió"], ["TRESUVI", "treprostinil", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC21", "treprosztinil", "1; 2,5; 5; 10 mg/ml infúzió"], ["TROMBEX", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"], ["UPTRAVI", "selexipag", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC27", "szelexipag", "100–1600 µg filmtabletta"], ["VELETRI", "Epoprostenol", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC09", "epoprosztenol", "0,5; 1,5 mg por infúzióhoz"], ["VENTAVIS", "iloprost", "V", "Prosztaciklin-analóg (PAH), thrombocytagátló hatású", "B01AC11", "iloproszt", "10, 20 µg/ml inhalációs oldat"], ["VESSEL DUE", "sulodexide", "V", "Véralvadásgátló (antikoaguláns)", "B01AB11", "szulodexid", "oldatos injekció"], ["VESSEL DUE F", "sulodexide", "V", "Véralvadásgátló (antikoaguláns)", "B01AB11", "szulodexid", "lágy kapszula"], ["VIXARGIO", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta; 15+20 mg kezdőcsomag"], ["VOZIBERIN", "apixaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF02", "apixabán", "2,5, 5 mg filmtabletta"], ["WARFARIN ORION", "warfarin", "V", "Véralvadásgátló (antikoaguláns)", "B01AA03", "warfarin", "3 mg, 5 mg tabletta"], ["XARELTO", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta; kezdőcsomag; 1 mg/ml granulátum szuszpenzióhoz"], ["XAVIPIRAN", "rivaroxaban; acetylsalicylic acid", "V", "Véralvadásgátló (antikoaguláns)", "B01AF51", "rivaroxabán + acetilszalicilsav", "2,5/50 mg kemény kapszula"], ["XERDOXO", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["XETERDUO", "rosuvastatin; acetylsalicylic acid", "V", "Koleszterincsökkentő + thrombocytagátló", "C10BX05", "rozuvasztatin + acetilszalicilsav", "10/100, 20/100 mg kemény kapszula"], ["XILTESS", "rivaroxaban", "V", "Véralvadásgátló (antikoaguláns)", "B01AF01", "rivaroxabán", "2,5, 10, 15, 20 mg filmtabletta"], ["ZIBOR", "bemiparin sodium", "V", "Véralvadásgátló (antikoaguláns)", "B01AB12", "bemiparin", "2500, 3500 NE anti-Xa előretöltött fecskendő"], ["ZORRATEN", "edoxaban tosylate monohydrate", "V", "Véralvadásgátló (antikoaguláns)", "B01AF03", "edoxabán", "15, 30, 60 mg filmtabletta"], ["ZYLLT", "clopidogrel", "V", "Thrombocyta-aggregáció gátló", "B01AC04", "klopidogrél", "75 mg filmtabletta"]];
+const ING=[["warfarin", ["warfarin"]], ["acenocoumarol", ["acenocoumarol", "acenocumarol", "acenokumarol"]], ["heparin", ["heparin", "heparin sodium", "heparin natrium"]], ["enoxaparin sodium", ["enoxaparin"]], ["nadroparin calcium", ["nadroparin"]], ["bemiparin sodium", ["bemiparin"]], ["sulodexide", ["sulodexide", "szulodexid"]], ["antithrombin III", ["antithrombin", "antitrombin"]], ["fondaparinux sodium", ["fondaparinux"]], ["apixaban", ["apixaban"]], ["rivaroxaban", ["rivaroxaban"]], ["edoxaban", ["edoxaban"]], ["dabigatran etexilate", ["dabigatran"]], ["acetylsalicylic acid", ["acetylsalicylic acid", "acetilszalicilsav", "acidum acetylsalicylicum", "aspirin", "asa"]], ["clopidogrel", ["clopidogrel", "klopidogrel"]], ["ticagrelor", ["ticagrelor", "tikagrelor"]], ["prasugrel", ["prasugrel", "prazugrel"]], ["ticlopidine", ["ticlopidine", "ticlopidin", "tiklopidin"]], ["cilostazol", ["cilostazol", "cilosztazol"]], ["triflusal", ["triflusal"]], ["eptifibatide", ["eptifibatide", "eptifibatid"]], ["tirofiban", ["tirofiban"]], ["cangrelor", ["cangrelor", "kangrelor"]], ["iloprost", ["iloprost", "iloproszt"]], ["treprostinil", ["treprostinil", "treprosztinil"]], ["epoprostenol", ["epoprostenol", "epoprosztenol"]], ["selexipag", ["selexipag", "szelexipag"]], ["alteplase", ["alteplase", "alteplaz"]], ["tenecteplase", ["tenecteplase", "tenekteplaz"]], ["urokinase", ["urokinase", "urokinaz"]], ["caplacizumab", ["caplacizumab", "kaplacizumab"]], ["defibrotide", ["defibrotide", "defibrotid"]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const MARK={V:'🩸',R:'⚠️'};
+const brands=D.map(r=>({k:norm(r[0]),r})).sort((a,b)=>b.k.length-a.k.length);
+const syn=[];ING.forEach(([en,terms])=>terms.forEach(t=>syn.push({k:norm(t),en})));
+syn.sort((a,b)=>b.k.length-a.k.length);
+const TOPICAL=/\b(gel|krem|kenocs|kenocs|unguentum|lioton|contractubex|dolobene)\b/;
+function check(line){
+ const L=norm(line);if(!L)return null;
+ const b=brands.find(x=>L===x.k||L.startsWith(x.k+' '));
+ if(b)return{m:b.r[2],ing:b.r[1]};
+ const P=' '+L+' ';
+ const hits=[];
+ for(const s of syn){if(P.includes(' '+s.k+' ')&&!hits.includes(s.en))hits.push(s.en)}
+ if(!hits.length)return{m:null};
+ if(hits.every(h=>h==='heparin')&&TOPICAL.test(L))return{m:null};
+ return{m:'V',ing:hits.join('; ')};
+}
+const inp=document.getElementById('inp'),out=document.getElementById('out'),sum=document.getElementById('sum');
+let plain='';
+function run(){
+ const lines=inp.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ let v=0,r=0;const txt=[];
+ out.innerHTML=lines.length?lines.map(l=>{
+  const c=check(l);
+  if(c&&c.m){c.m==='V'?v++:r++;const t=`${l} (${c.ing}) ${MARK[c.m]}`;txt.push(t);
+   return `<li class="${c.m.toLowerCase()}">${esc(l)} <span class="i">(${esc(c.ing)})</span> ${MARK[c.m]}</li>`}
+  txt.push(l);return `<li>${esc(l)}</li>`}).join(''):'<li class="empty">Írjon be vagy másoljon be gyógyszerneveket, majd nyomja meg az Ellenőrzés gombot.</li>';
+ plain=txt.join('\n');
+ sum.innerHTML=lines.length?`<span>${lines.length} tétel</span><span class="v">${v} vérhígító 🩸</span>`+(r?`<span class="r">${r} vérzékenységet fokozhat ⚠️</span>`:''):'';
+ try{localStorage.setItem('vh-inp',inp.value)}catch(e){}
+}
+const SAMPLE=['CLOPIDOGREL ACTAVIS 75 MG FILMTABLETTA','Nolpaza 40 mg gyomornedv-ellenálló tabletta','ELIQUIS 5 mg filmtabletta','Metformin 1000 mg tabletta','Rivaroxaban XY 20 mg filmtabletta','Bilobil Forte 80 mg kemény kapszula','Lioton 1000 NE/g gél','Aspirin Plus C pezsgőtabletta'].join('\n');
+let saved=null;try{saved=localStorage.getItem('vh-inp')}catch(e){}
+inp.value=saved||SAMPLE;
+if(saved&&saved!==SAMPLE)document.getElementById('ex').textContent='';
+document.getElementById('go').addEventListener('click',run);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
+document.getElementById('clr').addEventListener('click',()=>{inp.value='';document.getElementById('ex').textContent='';run();inp.focus()});
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');
+ try{await navigator.clipboard.writeText(plain);m.textContent='Kimásolva.'}catch(e){m.textContent='A másolás nem sikerült, jelölje ki és másolja kézzel.'}});
+run();
+const tb=document.getElementById('tb'),q=document.getElementById('q'),cnt=document.getElementById('cnt');
+const LBL={V:'Vérhígító 🩸',R:'Fokozhat ⚠️'};
+function list(){
+ const k=norm(q.value);
+ const rows=D.filter(r=>!k||norm(r.join(' ')).includes(k));
+ tb.innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}<br><span class="note">${esc(r[5])}</span></td><td><span class="b ${r[2].toLowerCase()}">${LBL[r[2]]}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[6])}</td></tr>`).join('');
+ cnt.textContent=k?`${rows.length} találat a ${D.length} készítményből`:`${D.length} készítmény, ABC sorrendben`;
+}
+q.addEventListener('input',list);
+list();
+}
+</script>
+</body>
+</html>
