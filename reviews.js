@@ -1,7 +1,7 @@
 const reviewSets = {
   hu: [
-    ["G", "Georgina", "2 hete", "Nagyon jó szívvel ajánlom a Doktornőt! Kedves, türelmes és nagyon alapos, minden kérdésemre készségesen válaszolt. Szakmailag is maximálisan elégedett voltam vele, örülök, hogy rátaláltam."],
-    ["K", "Klára", "5 hónapja", "Ma jártam a doktornőnél, csak a legjobbakat tudom mondani róla, mindenkinek csak ajánlani tudom, aki bőrgyógyászt keres Szegeden!"],
+    ["G", "Georgina", "egy hónapja", "Nagyon jó szívvel ajánlom a Doktornőt! Kedves, türelmes és nagyon alapos, minden kérdésemre készségesen válaszolt. Szakmailag is maximálisan elégedett voltam vele, örülök, hogy rátaláltam."],
+    ["K", "Klára", "6 hónapja", "Ma jártam a doktornőnél, csak a legjobbakat tudom mondani róla, mindenkinek csak ajánlani tudom, aki bőrgyógyászt keres Szegeden!"],
     ["Z", "Zita", "egy éve", "A Doktornő igazi nagybetűs ORVOS. Nagyon aranyos, türelmes, alapos. Nagyon örülök, hogy rátaláltam. Sokkal több ilyen orvos kellene az egészségügybe."],
     ["R", "Rita", "11 hónapja", "Nagyon kedves, segítőkész, türelmes, nagy szaktudású orvos. Mindig elérhető, ha éppen nem érem el, akkor visszahív. Mindenkinek szívből ajánlom!"],
     ["P", "Petra", "egy éve", "Soha nem találkoztam még ilyen alapos, türelmes és empatikus doktornővel. Szakmailag nagyon alapos, teljes odafigyeléssel foglalkozik betegeivel."],
@@ -14,8 +14,8 @@ const reviewSets = {
     ["Y", "Yousef", "4 éve", "The doctor is so nice and has a great experience, I would totally recommend her."]
   ],
   en: [
-    ["G", "Georgina", "2 weeks ago", "I wholeheartedly recommend the Doctor! She is kind, patient and very thorough, and answered all my questions willingly. I was completely satisfied professionally too, and I am glad I found her."],
-    ["K", "Klára", "5 months ago", "I visited the Doctor today and can only say the very best about her. I recommend her to everyone looking for a dermatologist in Szeged!"],
+    ["G", "Georgina", "a month ago", "I wholeheartedly recommend the Doctor! She is kind, patient and very thorough, and answered all my questions willingly. I was completely satisfied professionally too, and I am glad I found her."],
+    ["K", "Klára", "6 months ago", "I visited the Doctor today and can only say the very best about her. I recommend her to everyone looking for a dermatologist in Szeged!"],
     ["Z", "Zita", "a year ago", "The Doctor is a true professional in every sense. She is very kind, patient and thorough. I am so glad I found her. There should be many more doctors like her."],
     ["R", "Rita", "11 months ago", "A very kind, helpful and patient doctor with great expertise. She is always available, and if I cannot reach her, she calls me back. I wholeheartedly recommend her!"],
     ["P", "Petra", "a year ago", "I have never met such a thorough, patient and empathetic doctor. She is highly professional and gives every patient her full attention."],
@@ -28,8 +28,8 @@ const reviewSets = {
     ["Y", "Yousef", "4 years ago", "The doctor is so nice and has a great experience, I would totally recommend her."]
   ],
   sr: [
-    ["G", "Georgina", "pre 2 nedelje", "Od srca preporučujem doktorku! Ljubazna je, strpljiva i veoma temeljna, a na svako pitanje spremno odgovara. Veoma sam zadovoljna stručnim pristupom i drago mi je što sam je pronašla."],
-    ["K", "Klára", "pre 5 meseci", "Danas sam bila kod doktorke i mogu da kažem samo sve najbolje. Svima je preporučujem, posebno onima koji traže dermatologa u Segedinu!"],
+    ["G", "Georgina", "pre mesec dana", "Od srca preporučujem doktorku! Ljubazna je, strpljiva i veoma temeljna, a na svako pitanje spremno odgovara. Veoma sam zadovoljna stručnim pristupom i drago mi je što sam je pronašla."],
+    ["K", "Klára", "pre 6 meseci", "Danas sam bila kod doktorke i mogu da kažem samo sve najbolje. Svima je preporučujem, posebno onima koji traže dermatologa u Segedinu!"],
     ["Z", "Zita", "pre godinu dana", "Doktorka je pravi lekar, u najboljem smislu te reči. Veoma je ljubazna, strpljiva i temeljna. Drago mi je što sam je pronašla."],
     ["R", "Rita", "pre 11 meseci", "Veoma ljubazna, susretljiva i strpljiva doktorka, sa velikim stručnim znanjem. Uvek je dostupna, a ako ne može da se javi, pozove kasnije. Od srca je preporučujem!"],
     ["P", "Petra", "pre godinu dana", "Nikada nisam srela tako temeljnu, strpljivu i empatičnu doktorku. Veoma je stručna i svakom pacijentu posvećuje punu pažnju."],
@@ -42,8 +42,8 @@ const reviewSets = {
     ["Y", "Yousef", "pre 4 godine", "The doctor is so nice and has a great experience, I would totally recommend her."]
   ],
   ro: [
-    ["G", "Georgina", "acum 2 săptămâni", "O recomand cu toată încrederea pe doamna doctor! Este amabilă, răbdătoare și foarte atentă, răspunzând cu răbdare la toate întrebările mele. Sunt pe deplin mulțumită și mă bucur că am găsit-o."],
-    ["K", "Klára", "acum 5 luni", "Am fost astăzi la doamna doctor și pot spune numai lucruri bune despre dânsa. O recomand tuturor celor care caută un dermatolog în Szeged!"],
+    ["G", "Georgina", "acum o lună", "O recomand cu toată încrederea pe doamna doctor! Este amabilă, răbdătoare și foarte atentă, răspunzând cu răbdare la toate întrebările mele. Sunt pe deplin mulțumită și mă bucur că am găsit-o."],
+    ["K", "Klára", "acum 6 luni", "Am fost astăzi la doamna doctor și pot spune numai lucruri bune despre dânsa. O recomand tuturor celor care caută un dermatolog în Szeged!"],
     ["Z", "Zita", "acum un an", "Doamna doctor este un adevărat profesionist. Este foarte amabilă, răbdătoare și atentă. Mă bucur mult că am găsit-o."],
     ["R", "Rita", "acum 11 luni", "Un medic foarte amabil, răbdător și bine pregătit. Este mereu disponibilă, iar dacă nu poate răspunde, revine cu un telefon. O recomand din toată inima!"],
     ["P", "Petra", "acum un an", "Nu am întâlnit niciodată un medic atât de atent, răbdător și empatic. Este foarte bine pregătită și acordă fiecărui pacient toată atenția."],

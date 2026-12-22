@@ -89,13 +89,13 @@
         aria-label="Rendelési értesítés"
         style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
       >
-        <strong>Október 3–7. között a rendelés szünetel.</strong>
+        <strong>Ünnepi nyitvatartás:</strong> január 10-ig kizárólag előre egyeztetett időponttal rendelkező pácienseinket tudjuk fogadni. Január 11-től a megszokott rendben várjuk Önöket. Sürgős esetben, vagy ha gyógyszerre van szüksége, kérjük, írjon nekünk e-mailben: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
       </aside>
       <nav aria-label="Fő navigáció">
         <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
         <ul class="nav-links" id="nav-links">
            <li><a href="#magankendeles">Rendelőnk</a></li>
-           <li><a href="#velemenyek">Vélemények</a></li>
+           <li hidden><a href="#velemenyek">Vélemények</a></li>
            <li><a href="#arlista">Árlista</a></li>
           <li><a href="#gyik">GY.I.K.</a></li>
           <li><a href="#kapcsolat">Kapcsolat</a></li>
@@ -224,7 +224,7 @@
           </div>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section">
+      <section id="velemenyek" class="reviews-section" hidden>
         <div class="container reviews-container">
           <div class="reviews-heading">
             <span class="section-tag">Értékelések</span>
@@ -233,14 +233,20 @@
               Pácienseink bizalma és elégedettsége számunkra a legnagyobb elismerés.
             </p>
           </div>
-          <div class="rating-summary" aria-label="Átlagos értékelés 4,8 csillag, 64 Google-értékelés">
+          <div class="rating-summary" aria-label="Átlagos értékelés 4,8 csillag, 65 Google-értékelés">
             <strong class="rating-score">4,8</strong>
             <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">64 Google-értékelés alapján</span>
+            <span class="rating-count">65 Google-értékelés alapján</span>
           </div>
+          <p class="reviews-note">
+            Az alábbiakban néhány véleményt emeltünk ki. Minden visszajelzést, a kritikát is, fontosnak tartunk. Az összes értékelést itt olvashatja: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
+          </p>
         </div>
         <div class="reviews-marquee" aria-label="Páciensvélemények">
           <div class="reviews-track" id="reviews-track"></div>
+        </div>
+        <div class="container">
+          <p class="reviews-source">A véleményeket a Google-ról vettük át, szerzőjüket nem ellenőrizzük. Egyes véleményeket rövidítve közlünk.</p>
         </div>
       </section>
       <section id="arlista">
@@ -663,7 +669,7 @@
           <h2>Ugrás</h2>
           <ul>
             <li><a href="#magankendeles">Rendelőnk</a></li>
-            <li><a href="#velemenyek">Vélemények</a></li>
+            <li hidden><a href="#velemenyek">Vélemények</a></li>
             <li><a href="#arlista">Árlista</a></li>
             <li><a href="#gyik">Gyakori kérdések</a></li>
           </ul>

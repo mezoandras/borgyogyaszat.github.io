@@ -99,13 +99,13 @@
         aria-label="Clinic notice"
         style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
       >
-        <strong>The clinic will be closed from October 3 to 7 inclusive.</strong>
+        <strong>Holiday opening hours:</strong> until January 10, we can only see patients who already have an appointment. From January 11, we will be open as usual. For urgent matters, or if you need medication, please email us: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
       </aside>
       <nav aria-label="Main navigation">
         <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
         <ul class="nav-links" id="nav-links">
            <li><a href="#magankendeles">Our Clinic</a></li>
-           <li><a href="#velemenyek">Reviews</a></li>
+           <li hidden><a href="#velemenyek">Reviews</a></li>
            <li><a href="#arlista">Price List</a></li>
           <li><a href="#gyik">FAQ</a></li>
           <li><a href="#kapcsolat">Contact</a></li>
@@ -228,7 +228,7 @@
           </div>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section">
+      <section id="velemenyek" class="reviews-section" hidden>
         <div class="container reviews-container">
           <div class="reviews-heading">
             <span class="section-tag">Reviews</span>
@@ -237,14 +237,20 @@
               The trust and satisfaction of our patients are our greatest recognition.
             </p>
           </div>
-          <div class="rating-summary" aria-label="Average rating 4.8 stars, based on 64 Google reviews">
+          <div class="rating-summary" aria-label="Average rating 4.8 stars, based on 65 Google reviews">
             <strong class="rating-score">4.8</strong>
             <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Based on 64 Google reviews</span>
+            <span class="rating-count">Based on 65 Google reviews</span>
           </div>
+          <p class="reviews-note">
+            Below are a few selected reviews. We value all feedback, including criticism. You can read all reviews here: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
+          </p>
         </div>
         <div class="reviews-marquee" aria-label="Patient reviews">
           <div class="reviews-track" id="reviews-track"></div>
+        </div>
+        <div class="container">
+          <p class="reviews-source">The reviews are taken from Google; we do not verify their authors. Some reviews are shortened and translated.</p>
         </div>
       </section>
       <section id="arlista">
@@ -652,7 +658,7 @@
           <h2>Explore</h2>
           <ul>
             <li><a href="#magankendeles">Our clinic</a></li>
-            <li><a href="#velemenyek">Reviews</a></li>
+            <li hidden><a href="#velemenyek">Reviews</a></li>
             <li><a href="#arlista">Price list</a></li>
             <li><a href="#gyik">FAQ</a></li>
           </ul>

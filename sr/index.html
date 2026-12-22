@@ -97,13 +97,13 @@
         aria-label="Obaveštenje o radu ordinacije"
         style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
       >
-        <strong>Ordinacija neće raditi od 3. do 7. oktobra, uključujući oba datuma.</strong>
+        <strong>Praznično radno vreme:</strong> do 10. januara primamo isključivo pacijente sa zakazanim terminom. Od 11. januara radimo po uobičajenom rasporedu. U hitnim slučajevima, ili ako vam je potreban lek, pišite nam na: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
       </aside>
       <nav aria-label="Glavna navigacija">
         <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
         <ul class="nav-links" id="nav-links">
            <li><a href="#magankendeles">Naša ordinacija</a></li>
-           <li><a href="#velemenyek">Utisci</a></li>
+           <li hidden><a href="#velemenyek">Utisci</a></li>
            <li><a href="#arlista">Cenovnik</a></li>
           <li><a href="#gyik">Česta pitanja</a></li>
           <li><a href="#kapcsolat">Kontakt</a></li>
@@ -228,7 +228,7 @@
           </div>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section">
+      <section id="velemenyek" class="reviews-section" hidden>
         <div class="container reviews-container">
           <div class="reviews-heading">
             <span class="section-tag">Recenzije</span>
@@ -237,14 +237,20 @@
               Poverenje i zadovoljstvo naših pacijenata za nas su najveće priznanje.
             </p>
           </div>
-          <div class="rating-summary" aria-label="Prosečna ocena 4,8 zvezdica na osnovu 64 Google recenzije">
+          <div class="rating-summary" aria-label="Prosečna ocena 4,8 zvezdica na osnovu 65 Google recenzije">
             <strong class="rating-score">4,8</strong>
             <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Na osnovu 64 Google recenzije</span>
+            <span class="rating-count">Na osnovu 65 Google recenzije</span>
           </div>
+          <p class="reviews-note">
+            U nastavku smo izdvojili nekoliko recenzija. Cenimo svaku povratnu informaciju, pa i kritiku. Sve recenzije možete pročitati ovde: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
+          </p>
         </div>
         <div class="reviews-marquee" aria-label="Mišljenja pacijenata">
           <div class="reviews-track" id="reviews-track"></div>
+        </div>
+        <div class="container">
+          <p class="reviews-source">Recenzije su preuzete sa Google-a; ne proveravamo njihove autore. Neke recenzije su skraćene i prevedene.</p>
         </div>
       </section>
       <section id="arlista">
@@ -668,7 +674,7 @@
           <h2>Otkrijte</h2>
           <ul>
             <li><a href="#magankendeles">Naša ordinacija</a></li>
-            <li><a href="#velemenyek">Utisci</a></li>
+            <li hidden><a href="#velemenyek">Utisci</a></li>
             <li><a href="#arlista">Cenovnik</a></li>
             <li><a href="#gyik">Česta pitanja</a></li>
           </ul>

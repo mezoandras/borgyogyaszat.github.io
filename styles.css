@@ -284,6 +284,8 @@ nav.nav-ready {
   line-height: 1.1;
   color: var(--dark);
   margin-bottom: 1rem;
+  /* A 460px-es korlátba a "Dermatologist" nem fér ki, ezért a teljes oszlopot használja. */
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 .hero h1 em {
@@ -353,7 +355,7 @@ nav.nav-ready {
 }
 section {
   padding: 6rem 0;
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--topbar-height, 76px) + 20px);
 }
 .container {
   max-width: 1200px;
@@ -436,6 +438,27 @@ section {
 .rating-count {
   color: var(--dark-60);
   font-size: 0.82rem;
+}
+.reviews-note {
+  max-width: 640px;
+  margin: 0 auto 0.5rem;
+  color: var(--dark-60);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.reviews-source {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--dark-60);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.reviews-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .reviews-marquee {
   position: relative;
@@ -1190,6 +1213,10 @@ section {
   section {
     padding: 4rem 0;
   }
+  /* Keskeny telefonon a leghosszabb szó (Dermatologist) is egy sorban marad. */
+  .hero h1 {
+    font-size: min(3rem, calc((100vw - 4rem) / 6.6));
+  }
   .container {
     padding: 0 1rem;
   }
@@ -1371,8 +1398,10 @@ section {
   grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
   align-items: center;
   width: 100%;
+  max-width: 1200px;
   min-height: calc(100svh - 7rem);
-  padding: clamp(2rem, 6vw, 5rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) 2rem;
   overflow: hidden;
   background: #fff;
 }
@@ -1715,10 +1744,8 @@ section.booking {
 }
 
 /* ===== Felső figyelmeztető sáv (.site-notice) =====
-   KAPCSOLÓ: a sáv jelenleg KIKAPCSOLVA.
-   Bekapcsoláshoz töröld (vagy kommenteld ki) az alábbi szabályt.
+   KAPCSOLÓ: a sáv jelenleg BEKAPCSOLVA.
+   Kikapcsoláshoz vedd ki a kommentből az alábbi szabályt.
    A szöveget oldalanként a #topbar <aside class="site-notice"> elemében kell frissíteni
    (index.html, idopont.html, valamint en/, sr/, ro/ alatt ugyanezek). */
-.site-notice {
-  display: none;
-}
+/* .site-notice { display: none; } */

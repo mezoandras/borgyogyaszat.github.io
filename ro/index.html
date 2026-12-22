@@ -97,13 +97,13 @@
         aria-label="Anunț privind programul cabinetului"
         style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
       >
-        <strong>Cabinetul va fi închis în perioada 3–7 octombrie, inclusiv.</strong>
+        <strong>Program de sărbători:</strong> până la 10 ianuarie putem primi doar pacienții cu programare. Din 11 ianuarie revenim la programul obișnuit. Pentru urgențe sau dacă aveți nevoie de medicamente, vă rugăm să ne scrieți la: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
       </aside>
       <nav aria-label="Navigare principală">
         <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
         <ul class="nav-links" id="nav-links">
            <li><a href="#magankendeles">Cabinetul nostru</a></li>
-           <li><a href="#velemenyek">Recenzii</a></li>
+           <li hidden><a href="#velemenyek">Recenzii</a></li>
            <li><a href="#arlista">Lista de prețuri</a></li>
           <li><a href="#gyik">Întrebări frecvente</a></li>
           <li><a href="#kapcsolat">Contact</a></li>
@@ -190,7 +190,7 @@
           </div>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section">
+      <section id="velemenyek" class="reviews-section" hidden>
         <div class="container reviews-container">
           <div class="reviews-heading">
             <span class="section-tag">Recenzii</span>
@@ -199,14 +199,20 @@
               Încrederea și satisfacția pacienților noștri sunt cea mai mare recunoaștere pentru noi.
             </p>
           </div>
-          <div class="rating-summary" aria-label="Evaluare medie 4,8 stele, pe baza a 64 de recenzii Google">
+          <div class="rating-summary" aria-label="Evaluare medie 4,8 stele, pe baza a 65 de recenzii Google">
             <strong class="rating-score">4,8</strong>
             <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Pe baza a 64 de recenzii Google</span>
+            <span class="rating-count">Pe baza a 65 de recenzii Google</span>
           </div>
+          <p class="reviews-note">
+            Mai jos am evidențiat câteva recenzii. Prețuim fiecare părere, inclusiv criticile. Toate recenziile pot fi citite aici: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
+          </p>
         </div>
         <div class="reviews-marquee" aria-label="Părerile pacienților">
           <div class="reviews-track" id="reviews-track"></div>
+        </div>
+        <div class="container">
+          <p class="reviews-source">Recenziile sunt preluate de pe Google; nu verificăm autorii acestora. Unele recenzii sunt prescurtate și traduse.</p>
         </div>
       </section>
       <section id="arlista">
@@ -418,7 +424,7 @@
           <h2>Descoperiți</h2>
           <ul>
             <li><a href="#magankendeles">Cabinetul nostru</a></li>
-            <li><a href="#velemenyek">Recenzii</a></li>
+            <li hidden><a href="#velemenyek">Recenzii</a></li>
             <li><a href="#arlista">Lista de prețuri</a></li>
             <li><a href="#gyik">Întrebări frecvente</a></li>
           </ul>
