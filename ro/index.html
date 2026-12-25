@@ -84,402 +84,335 @@
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <meta name="theme-color" content="#2c3e4a">
+    <meta name="theme-color" content="#0f5463">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="../styles.css">
-    <script src="../theme.js" defer></script>
-    <script src="../reviews.js" defer></script>
     <script src="../nav.js" defer></script>
   </head>
-  <body data-reviews-locale="ro">
-    <div id="topbar">
-      <aside
-        class="site-notice"
-        aria-label="Anunț privind programul cabinetului"
-        style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
-      >
-        <strong>Program de sărbători:</strong> Din 2 ianuarie revenim la programul obișnuit. Pentru urgențe sau dacă aveți nevoie de medicamente, vă rugăm să ne scrieți la: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
-      </aside>
-      <nav aria-label="Navigare principală">
-        <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
-        <ul class="nav-links" id="nav-links">
-           <li><a href="#magankendeles">Cabinetul nostru</a></li>
-           <li hidden><a href="#velemenyek">Recenzii</a></li>
-           <li><a href="#arlista">Lista de prețuri</a></li>
-          <li><a href="#gyik">Întrebări frecvente</a></li>
-          <li><a href="#kapcsolat">Contact</a></li>
-          <li><a href="idopont.html" class="nav-cta">Programare</a></li>
-           <li class="language-links"><a href="../index.html" lang="hu">HU</a> <a href="../en/index.html" lang="en">EN</a> <a href="../sr/index.html" lang="sr-Latn">SR</a> <a href="index.html" lang="ro" aria-current="page">RO</a></li>
-        </ul>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="Meniu"
-          aria-controls="nav-links"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+  <body>
+    <aside class="site-notice" aria-label="Anunț privind programul cabinetului">
+      <strong>Program de sărbători:</strong> Din 2 ianuarie revenim la programul obișnuit. Pentru urgențe sau dacă aveți nevoie de medicamente, vă rugăm să ne scrieți la: <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
+    </aside>
+    <div id="top" class="band">
+      <header class="site-header wrap">
+        <a href="#top" class="brand">Bőrgyógyász<span>.at</span></a>
+        <nav class="main-nav" aria-label="Navigare principală">
+        <a href="#magankendeles">Cabinetul</a>
+        <a href="#arlista">Prețuri</a>
+        <a href="#gyik">Întrebări</a>
+        <a href="#kapcsolat">Contact</a>
+        </nav>
+        <a href="idopont.html" class="header-cta">Programare</a>
+      </header>
+      <section class="hero wrap" id="hero">
+        <div class="hero-copy">
+          <h1>Dr. Krizsa Judit <span>medic dermatolog</span></h1>
+          <p>Cabinet privat de dermatologie în inima orașului Szeged. Îngrijire profesionistă la nivel înalt, prin metode moderne și atenție individualizată.</p>
+          <div class="actions">
+            <a href="idopont.html" class="button button-peach">Programați-vă</a>
+            <a href="tel:+3662425054" class="button button-ghost">+36&nbsp;62&nbsp;425&nbsp;054</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg aria-hidden="true" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="286" stroke="#6fa3ad" stroke-width="12" pathLength="360" stroke-dasharray="0.4 2.6" stroke-dashoffset="0.2"></circle>
+            <circle cx="300" cy="300" r="282" stroke="#ffb8a1" stroke-width="22" pathLength="360" stroke-dasharray="0.8 29.2" stroke-dashoffset="0.4"></circle>
+          </svg>
+          <img src="../portre.jpg" alt="Portretul dr. Krizsa Judit" width="668" height="668" fetchpriority="high" decoding="async">
+        </div>
+      </section>
     </div>
     <main>
-      <section class="hero" id="hero">
-        <div class="hero-left">
-          <span class="hero-tag">Szeged — Consultații private</span>
-          <h1>Dr. Krizsa Judit<br><em>Dermatolog</em></h1>
-          <p class="hero-sub">
-            Cabinet privat de dermatologie în inima centrului orașului. Îngrijire medicală la cel mai înalt nivel profesional, prin metode moderne și atenție individualizată.
-          </p>
-          <div class="hero-actions">
-            <a href="idopont.html" class="btn-primary">Programare</a><a href="#arlista" class="btn-outline">Lista de prețuri</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <img
-            src="../banner.jpg"
-            alt="Cabinetul de dermatologie al dr. Krizsa Judit"
-            width="1500"
-            height="1500"
-            fetchpriority="high"
-            decoding="async"
-          >
+      <section class="hours" aria-label="Program">
+        <div class="wrap">
+          <h2>Când consultăm?</h2>
+          <dl>
+          <div data-weekday="monday"><dt>Luni</dt><dd>10–14</dd></div>
+          <div data-weekday="tuesday" class="closed"><dt>Marți</dt><dd>închis</dd></div>
+          <div data-weekday="wednesday"><dt>Miercuri</dt><dd>10–14</dd></div>
+          <div data-weekday="thursday"><dt>Joi</dt><dd>10–14</dd></div>
+          <div data-weekday="friday"><dt>Vineri</dt><dd>10–14</dd></div>
+          <div data-weekday="saturday"><dt>Sâmbătă</dt><dd>10–13</dd></div>
+          <div data-weekday="sunday" class="closed"><dt>Duminică</dt><dd>închis</dd></div>
+          </dl>
         </div>
       </section>
-      <section id="magankendeles">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-aside">
-              <div class="section-header">
-                <span class="section-tag">Prezentare</span>
-                <h2 class="section-title">Despre<br><em>cabinetul nostru</em></h2>
-              </div>
-              <div class="about-card">
-                <div class="about-card-title">Date de contact</div>
-                <div class="info-row">
-                  <span class="info-label">Adresă</span><span class="info-value">6721 Szeged, Szent István tér 13</span>
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Telefon</span><span class="info-value"><a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a></span>
-                </div>
-                <div class="info-row">
-                  <span class="info-label">E-mail</span><span class="info-value"><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></span>
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Acces</span><span class="info-value">Cu transportul public sau cu mașina. Intrare accesibilă persoanelor cu mobilitate redusă.</span>
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Plată</span><span class="info-value">Numerar și card bancar (PayPass)</span>
-                </div>
-              </div>
-            </div>
-            <div class="about-text">
-              <p>
-                Bine ați venit la cabinetul privat de dermatologie al dr. Krizsa Judit, unde cele mai moderne metode se întâlnesc cu atenția personală.
-              </p>
-              <p>
-                Scopul nostru este să oferim îngrijire dermatologică la cele mai înalte standarde profesionale, folosind cele mai moderne metode și echipamente. Cabinetul nostru se află în Szeged, în inima centrului orașului, la Szent István tér 13, și este ușor accesibil atât cu transportul public, cât și cu mașina; intrarea este adaptată persoanelor cu mobilitate redusă.
-              </p>
-              <p>
-                Stabilirea programării este simplă: pacienții sunt preluați la recepție, telefonic sau după o programare online, pentru a primi cât mai repede și fără dificultăți îngrijirea necesară.
-              </p>
-              <p>
-                În activitatea noastră, ne concentrăm întotdeauna pe nevoile și cerințele pacientului. Pe lângă consultațiile medicale, oferim la cerere și tratamente cosmetice, precum și consiliere. Sperăm să aveți o experiență plăcută la noi.
-              </p>
-              <a href="#kapcsolat" class="btn-outline">Contact</a>
-            </div>
-          </div>
+      <section id="magankendeles" class="split wrap">
+        <h2>Unde metodele moderne se întâlnesc cu atenția personală.</h2>
+        <div class="about-copy">
+          <p>Scopul nostru este să oferim îngrijire dermatologică la cele mai înalte standarde profesionale, cu cele mai moderne metode și echipamente. Consultațiile sunt efectuate personal de dr. Krizsa Judit, medic specialist dermatolog.</p>
+          <p>Programarea este simplă: vă puteți înscrie la recepție, telefonic sau online, pentru a primi cât mai repede și fără dificultăți îngrijirea de care aveți nevoie.</p>
+          <p>În activitatea noastră, nevoile pacientului sunt întotdeauna pe primul loc. Pe lângă consultațiile medicale, oferim la cerere și tratamente cosmetice și consiliere.</p>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section" hidden>
-        <div class="container reviews-container">
-          <div class="reviews-heading">
-            <span class="section-tag">Recenzii</span>
-            <h2 class="section-title">Părerile<br><em>pacienților noștri</em></h2>
-            <p class="reviews-intro">
-              Încrederea și satisfacția pacienților noștri sunt cea mai mare recunoaștere pentru noi.
-            </p>
-          </div>
-          <div class="rating-summary" aria-label="Evaluare medie 4,8 stele, pe baza a 65 de recenzii Google">
-            <strong class="rating-score">4,8</strong>
-            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Pe baza a 65 de recenzii Google</span>
-          </div>
-          <p class="reviews-note">
-            Mai jos am evidențiat câteva recenzii. Prețuim fiecare părere, inclusiv criticile. Toate recenziile pot fi citite aici: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
-          </p>
-        </div>
-        <div class="reviews-marquee" aria-label="Părerile pacienților">
-          <div class="reviews-track" id="reviews-track"></div>
-        </div>
-        <div class="container">
-          <p class="reviews-source">Recenziile sunt preluate de pe Google; nu verificăm autorii acestora. Unele recenzii sunt prescurtate și traduse.</p>
-        </div>
-      </section>
-      <section id="arlista">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Servicii</span>
-            <h2 class="section-title">Lista de prețuri &amp;<br><em>tratamente</em></h2>
-          </div>
-          <p class="price-notice"><strong>Modificare de prețuri:</strong> Noile prețuri sunt valabile de la 1 ianuarie 2027.</p>
-          <div class="price-table-wrap">
-            <div class="pt-group">
-              <div class="pt-group-header">Servicii de bază</div>
-              <div class="pt-row">
-                <span class="pt-name">Consultație <span class="pt-note">(evaluarea a două probleme, consiliere, prescriere de rețete)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Examinarea alunițelor <span class="pt-note">(screening, analiză dermatoscopică, consiliere)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Telemedicină</span><span class="pt-price">33 000 Ft</span>
-              </div>
+      <section id="arlista" class="prices">
+        <div class="wrap">
+          <div class="prices-head">
+            <div class="prices-title">
+              <h2>Lista de prețuri 2027</h2>
+              <p>Noile prețuri sunt valabile de la 1 ianuarie 2027.</p>
             </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Proceduri <span class="pt-group-note">(prețuri pe bucată, în plus față de taxa de consultație; * se efectuează prin electrocauterizare)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Chist epidermic, sub 1 cm*</span><span class="pt-price">4 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Chist epidermic, peste 1 cm*</span><span class="pt-price">6 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epilare</span><span class="pt-price">6 000 Ft / fir</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Fibrom*</span><span class="pt-price">1 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Administrarea unei injecții</span><span class="pt-price">8 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Anestezie cu lidocaină</span><span class="pt-price">gratuit</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Leziune cutanată cauzată de soare* <span class="pt-note">(keratoză solară)</span></span><span class="pt-price">4 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Dilatație vasculară în formă de păianjen* <span class="pt-note">(naevus araneus)</span></span><span class="pt-price">6 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Xantelasmă palpebrală*</span><span class="pt-price">6 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Neg viral*</span><span class="pt-price">4 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Neg viral pe cap, dosul mâinii, talpă, organe genitale*</span><span class="pt-price">6 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Comedoane închise și deschise* <span class="pt-note">(WHC/BHC)</span></span><span class="pt-price">4 000 Ft / buc.</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Alte servicii</div>
-              <div class="pt-row">
-                <span class="pt-name">Eliberarea fișei medicale în limba engleză</span><span class="pt-price">gratuit</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Control la recomandarea medicului specialist</span><span class="pt-price">gratuit</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Reînnoirea rețetei <span class="pt-note">(în termen de 3 luni, fără consultație)</span></span><span class="pt-price">5 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Administrarea vaccinului Gardasil 9 (HPV) <span class="pt-note">(prima dată împreună cu taxa de consultație, iar la dozele 2 și 3 se achită doar administrarea; următoarele programări sunt stabilite de cabinet; prețul vaccinului nu este inclus)</span></span><span class="pt-price">8 000 Ft / doză</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Chirurgie</div>
-              <div class="pt-row">
-                <span class="pt-name">Consultație chirurgicală <span class="pt-note">(necesară înaintea operației; prețul operației nu este inclus)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Îndepărtarea chirurgicală a unei formațiuni <span class="pt-note">(excizie, schimbarea pansamentului, îndepărtarea firelor, examen histopatologic)</span></span><span class="pt-price">95 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Îndepărtarea chirurgicală a unei formațiuni la nivelul capului sau în zona intimă</span><span class="pt-price">115 000 Ft / buc.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Examen histopatologic suplimentar <span class="pt-note">(necesitatea este stabilită de medicul histopatolog)</span></span><span class="pt-price">ofertă individuală</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Tratamente estetice</div>
-              <div class="pt-row">
-                <span class="pt-name">Biolifting <span class="pt-note">(tratament facial pentru fermitatea pielii)</span></span><span class="pt-price">75 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Curățare facială profundă <span class="pt-note">(tratament cu vacuum pentru ten gras, acneic)</span></span><span class="pt-price">68 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Rejuvenare facială cu oxigen – de bază <span class="pt-note">(cu acid hialuronic)</span></span><span class="pt-price">72 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Rejuvenare facială cu oxigen – intensivă <span class="pt-note">(cu acid hialuronic și booster – concentrat suplimentar de substanțe active)</span></span><span class="pt-price">85 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Tratamente cu laser <span class="pt-group-note">(prețuri de pornire pentru 1 ședință; prețul exact depinde de numărul de impulsuri, pe baza unei consultații personale)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Zonă mică</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Toată fața</span><span class="pt-price">100 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group pt-group-last">
-              <div class="pt-group-header">Epilare cu laser <span class="pt-group-note">(prețuri de pornire pentru 1 ședință; prețul exact depinde de numărul de impulsuri, pe baza unei consultații personale)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Mustață</span><span class="pt-price">50 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Bărbie</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Axile</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Linia bikini</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Genunchi</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Suprafață mai mare <span class="pt-note">(gambe, coapse; pe baza unei consultații personale)</span></span><span class="pt-price">ofertă individuală</span>
-              </div>
-            </div>
-             <div class="pt-disclaimer">
-              Valabil de la 1 ianuarie 2027 până la noi modificări. Oferim serviciile noastre exclusiv persoanelor fizice. Nu putem emite facturi pentru persoane juridice, cum ar fi case de asigurări de sănătate sau întreprinderi.
+            <div class="price-search" data-needs-js hidden>
+              <label for="kereso">Căutare în tratamente</label>
+              <input id="kereso" type="search" placeholder="de ex. neg">
             </div>
           </div>
-          <div class="prices-actions">
-            <a href="../arlista.pdf" class="btn-outline">Lista completă de prețuri (PDF)</a><a href="idopont.html" class="btn-primary">Programare</a>
+          <div class="prices-body">
+            <div class="cats" role="group" aria-label="Categorii de tratamente" data-needs-js hidden>
+              <button type="button" aria-pressed="true">Servicii de bază</button>
+              <button type="button" aria-pressed="false">Proceduri</button>
+              <button type="button" aria-pressed="false">Chirurgie</button>
+              <button type="button" aria-pressed="false">Tratamente estetice</button>
+              <button type="button" aria-pressed="false">Tratamente cu laser</button>
+              <button type="button" aria-pressed="false">Epilare cu laser</button>
+              <button type="button" aria-pressed="false">Alte servicii</button>
+            </div>
+            <div class="price-panel" aria-live="polite">
+              <h3 class="found-heading" data-label="Rezultate" hidden></h3>
+            <div class="price-group">
+              <h3>Servicii de bază</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Consultație<span class="price-sub"><span class="price-extra" hidden>Servicii de bază · </span>evaluarea a două probleme, consiliere, prescriere de rețete</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Examinarea alunițelor<span class="price-sub"><span class="price-extra" hidden>Servicii de bază · </span>screening, analiză dermatoscopică, consiliere</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Telemedicină<span class="price-sub price-extra" hidden>Servicii de bază</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Proceduri</h3>
+              <p class="group-note">Prețuri pe bucată, în plus față de taxa de consultație; * se efectuează prin electrocauterizare</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Chist epidermic, sub 1 cm*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">4 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Chist epidermic, peste 1 cm*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">6 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epilare<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">6 000 Ft<span> / fir</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Fibrom*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">1 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Administrarea unei injecții<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">8 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Anestezie cu lidocaină<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">gratuit</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Leziune cutanată cauzată de soare*<span class="price-sub"><span class="price-extra" hidden>Proceduri, pe lângă taxa de consultație · </span>keratoză solară</span></div>
+                  <div class="price-value">4 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Dilatație vasculară în formă de păianjen*<span class="price-sub"><span class="price-extra" hidden>Proceduri, pe lângă taxa de consultație · </span>naevus araneus</span></div>
+                  <div class="price-value">6 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Xantelasmă palpebrală*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">6 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Neg viral*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">4 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Neg viral pe cap, dosul mâinii, talpă, organe genitale*<span class="price-sub price-extra" hidden>Proceduri, pe lângă taxa de consultație</span></div>
+                  <div class="price-value">6 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Comedoane închise și deschise*<span class="price-sub"><span class="price-extra" hidden>Proceduri, pe lângă taxa de consultație · </span>WHC/BHC</span></div>
+                  <div class="price-value">4 000 Ft<span> / buc.</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Chirurgie</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Consultație chirurgicală<span class="price-sub"><span class="price-extra" hidden>Chirurgie · </span>necesară înaintea operației; prețul operației nu este inclus</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Îndepărtarea chirurgicală a unei formațiuni<span class="price-sub"><span class="price-extra" hidden>Chirurgie · </span>excizie, schimbarea pansamentului, îndepărtarea firelor, examen histopatologic</span></div>
+                  <div class="price-value">95 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Îndepărtarea chirurgicală a unei formațiuni la nivelul capului sau în zona intimă<span class="price-sub price-extra" hidden>Chirurgie</span></div>
+                  <div class="price-value">115 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Examen histopatologic suplimentar<span class="price-sub"><span class="price-extra" hidden>Chirurgie · </span>necesitatea este stabilită de medicul histopatolog</span></div>
+                  <div class="price-value">ofertă individuală</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Tratamente estetice</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Biolifting<span class="price-sub"><span class="price-extra" hidden>Tratamente estetice · </span>tratament facial pentru fermitatea pielii</span></div>
+                  <div class="price-value">75 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Curățare facială profundă<span class="price-sub"><span class="price-extra" hidden>Tratamente estetice · </span>tratament cu vacuum pentru ten gras, acneic</span></div>
+                  <div class="price-value">68 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Rejuvenare facială cu oxigen – de bază<span class="price-sub"><span class="price-extra" hidden>Tratamente estetice · </span>cu acid hialuronic</span></div>
+                  <div class="price-value">72 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Rejuvenare facială cu oxigen – intensivă<span class="price-sub"><span class="price-extra" hidden>Tratamente estetice · </span>cu acid hialuronic și booster – concentrat suplimentar de substanțe active</span></div>
+                  <div class="price-value">85 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Tratamente cu laser</h3>
+              <p class="group-note">Prețuri de pornire pentru 1 ședință; prețul exact depinde de numărul de impulsuri, pe baza unei consultații personale</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Zonă mică<span class="price-sub price-extra" hidden>Tratamente cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Toată fața<span class="price-sub price-extra" hidden>Tratamente cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">100 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Epilare cu laser</h3>
+              <p class="group-note">Prețuri de pornire pentru 1 ședință; prețul exact depinde de numărul de impulsuri, pe baza unei consultații personale</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Mustață<span class="price-sub price-extra" hidden>Epilare cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">50 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Bărbie<span class="price-sub price-extra" hidden>Epilare cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Axile<span class="price-sub price-extra" hidden>Epilare cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Linia bikini<span class="price-sub price-extra" hidden>Epilare cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Genunchi<span class="price-sub price-extra" hidden>Epilare cu laser, preț de pornire pe ședință</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Suprafață mai mare<span class="price-sub"><span class="price-extra" hidden>Epilare cu laser, preț de pornire pe ședință · </span>gambe, coapse; pe baza unei consultații personale</span></div>
+                  <div class="price-value">ofertă individuală</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Alte servicii</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Eliberarea fișei medicale în limba engleză<span class="price-sub price-extra" hidden>Alte servicii</span></div>
+                  <div class="price-value">gratuit</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Control la recomandarea medicului specialist<span class="price-sub price-extra" hidden>Alte servicii</span></div>
+                  <div class="price-value">gratuit</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Reînnoirea rețetei<span class="price-sub"><span class="price-extra" hidden>Alte servicii · </span>în termen de 3 luni, fără consultație</span></div>
+                  <div class="price-value">5 000 Ft<span> / buc.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Administrarea vaccinului Gardasil 9 (HPV)<span class="price-sub"><span class="price-extra" hidden>Alte servicii · </span>prima dată împreună cu taxa de consultație, iar la dozele 2 și 3 se achită doar administrarea; următoarele programări sunt stabilite de cabinet; prețul vaccinului nu este inclus</span></div>
+                  <div class="price-value">8 000 Ft<span> / doză</span></div>
+                </div>
+              </div>
+            </div>
+              <p class="price-empty" hidden>Nu există un tratament cu acest nume în listă. Sunați-ne: <a href="tel:+3662425054">+36 62 425 054</a></p>
+            </div>
+          </div>
+          <div class="prices-foot">
+            <p>Prețurile sunt valabile până la noi modificări. Oferim serviciile noastre exclusiv persoanelor fizice. Nu putem emite facturi pentru persoane juridice, cum ar fi case de asigurări de sănătate sau întreprinderi.</p>
+            <a href="../arlista.pdf" class="button button-line">Lista completă (PDF, în maghiară)</a>
           </div>
         </div>
       </section>
-      <section id="gyik">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Informații utile</span>
-            <h2 class="section-title">Întrebări <em>frecvente</em></h2>
-          </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3 class="faq-q">Pot plăti cu cardul bancar?</h3>
-              <p class="faq-a">Da, la cabinetul nostru puteți plăti și cu cardul bancar, inclusiv prin PayPass (plată contactless).</p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Este necesară o programare în prealabil?</h3>
-              <p class="faq-a">Da, este necesară programarea în prealabil. Aceasta se poate face online, telefonic sau la recepție.</p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Cine efectuează consultațiile?</h3>
-              <p class="faq-a">Consultațiile sunt efectuate personal de dr. Krizsa Judit, medic specialist dermatolog.</p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Emiteți facturi pe firmă?</h3>
-              <p class="faq-a">Putem emite facturi exclusiv pentru persoane fizice. Din păcate, nu putem emite facturi pentru firme sau pentru numere de case de asigurări de sănătate.</p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Cum se ajunge la cabinet?</h3>
-              <p class="faq-a">Ne aflăm în centrul orașului Szeged, la Szent István tér 13. Cabinetul este ușor accesibil atât cu transportul public, cât și cu mașina. Intrarea este adaptată persoanelor cu mobilitate redusă.</p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Unde găsesc informațiile oficiale?</h3>
-              <p class="faq-a">Nota de informare privind protecția datelor poate fi consultată pe <a href="GDPR.html">pagina GDPR</a>.</p>
-            </article>
-          </div>
+      <section id="gyik" class="split wrap">
+        <h2>Întrebări frecvente</h2>
+        <div class="faq">
+          <details open>
+            <summary>Este necesară o programare în prealabil?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Da, este necesară programarea în prealabil. Aceasta se poate face online, telefonic sau la recepție.</p>
+          </details>
+          <details>
+            <summary>Pot plăti cu cardul bancar?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Da, la cabinetul nostru puteți plăti și cu cardul bancar, inclusiv prin PayPass (plată contactless).</p>
+          </details>
+          <details>
+            <summary>Cine efectuează consultațiile?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Consultațiile sunt efectuate personal de dr. Krizsa Judit, medic specialist dermatolog.</p>
+          </details>
+          <details>
+            <summary>Emiteți facturi pe firmă?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Putem emite facturi exclusiv pentru persoane fizice. Din păcate, nu putem emite facturi pentru firme sau pentru numere de case de asigurări de sănătate.</p>
+          </details>
+          <details>
+            <summary>Cum se ajunge la cabinet?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Ne aflăm în centrul orașului Szeged, la Szent István tér 13. Cabinetul este ușor accesibil atât cu transportul public, cât și cu mașina. Intrarea este adaptată persoanelor cu mobilitate redusă.</p>
+          </details>
+          <details>
+            <summary>Unde găsesc informațiile oficiale?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Nota de informare privind protecția datelor poate fi consultată pe <a href="GDPR.html">pagina GDPR</a>.</p>
+          </details>
         </div>
       </section>
-      <section id="kapcsolat">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Contact</span>
-            <h2 class="section-title">Luați <em>legătura</em><br>cu noi</h2>
+      <section id="kapcsolat" class="contact">
+        <div class="wrap">
+          <div class="contact-cta">
+            <h2>Programați-vă consultația.</h2>
+            <a href="idopont.html" class="button button-teal">Programați-vă</a>
           </div>
-          <div class="contact-grid">
-            <div>
-              <div class="contact-info-block">
-                <div class="contact-label">Adresă</div>
-                <div class="contact-value">6721 Szeged, Szent István tér 13</div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Telefon</div>
-                <div class="contact-value"><a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a></div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">E-mail</div>
-                <div class="contact-value"><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Program</div>
-                <div class="contact-value">
-                  <table class="hours-table">
-                    <tbody>
-                      <tr data-weekday="monday"><th scope="row">Luni</th><td>10:00 – 14:00</td></tr>
-                      <tr class="closed" data-weekday="tuesday"><th scope="row">Marți</th><td>închis</td></tr>
-                      <tr data-weekday="wednesday"><th scope="row">Miercuri</th><td>10:00 – 14:00</td></tr>
-                      <tr data-weekday="thursday"><th scope="row">Joi</th><td>10:00 – 14:00</td></tr>
-                      <tr data-weekday="friday"><th scope="row">Vineri</th><td>10:00 – 14:00</td></tr>
-                      <tr data-weekday="saturday"><th scope="row">Sâmbătă</th><td>10:00 – 13:00</td></tr>
-                      <tr class="closed" data-weekday="sunday"><th scope="row">Duminică</th><td>închis</td></tr>
-                    </tbody>
-                  </table>
-                  <div class="hours-note">Programul se poate modifica. Este necesară programarea în prealabil.</div>
-                  <div class="timezone-notice" role="note">Atenție: Programul este afișat conform orei din Szeged (fusul orar Europe/Budapest).</div>
-                </div>
-              </div>
+          <address>
+            <a href="tel:+3662425054" class="phone">+36 62 425 054</a>
+            <a href="mailto:info@borgyogyasz.at" class="mail">info@borgyogyasz.at</a>
+            <div class="where"><strong>6721 Szeged, Szent István tér 13.</strong><br>Accesibil cu transportul în comun și cu mașina, intrarea este fără bariere. Plata în numerar sau cu cardul.</div>
+            <div class="maps">
+              <a href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13" target="_blank" rel="noopener noreferrer">Apple Maps</a>
             </div>
-            <div>
-              <div class="contact-map-placeholder">
-                <img src="../rendelo.jpg" alt="Cabinet" width="1448" height="1086" loading="lazy" decoding="async">
-                <div class="map-address">Szeged, Szent István tér 13</div>
-                <div>
-                  <a href="idopont.html" class="btn-primary">Programare</a>
-                  <div class="social-links contact-actions">
-                    <a href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13" class="social-link" target="_blank" rel="noopener noreferrer">📍 Google Maps</a><a href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13" class="social-link" target="_blank" rel="noopener noreferrer">🗺 Apple Maps</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </address>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="footer-logo" href="#hero">Bőrgyógyász<span>.at</span></a>
-          <p>Cabinet privat de dermatologie în centrul orașului Szeged, cu atenție personală și metode moderne.</p>
-          <span class="footer-location">6721 Szeged · Szent István tér 13</span>
-        </div>
-        <div class="footer-column">
-          <h2>Descoperiți</h2>
-          <ul>
-            <li><a href="#magankendeles">Cabinetul nostru</a></li>
-            <li hidden><a href="#velemenyek">Recenzii</a></li>
-            <li><a href="#arlista">Lista de prețuri</a></li>
-            <li><a href="#gyik">Întrebări frecvente</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h2>Contact</h2>
-          <ul>
-            <li><a href="#kapcsolat">Luați legătura</a></li>
-            <li><a href="tel:+3662425054">+36 62 425 054</a></li>
-            <li><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></li>
-          </ul>
-        </div>
-        <div class="footer-appointment">
-          <span class="footer-eyebrow">Următorul pas</span>
-          <h2>Programați consultația dermatologică.</h2>
-          <a class="footer-cta" href="idopont.html">Programare <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</p>
-        <a href="GDPR.html">Nota de informare privind protecția datelor</a>
+      <div class="wrap">
+        <span>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</span>
+        <nav aria-label="Selectarea limbii">
+          <a href="../index.html" lang="hu" aria-label="Magyar">HU</a>
+          <a href="../en/index.html" lang="en" aria-label="English">EN</a>
+          <a href="../sr/index.html" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a href="index.html" lang="ro" aria-label="Română" aria-current="page">RO</a>
+        </nav>
+        <a href="GDPR.html">Notă privind datele personale</a>
       </div>
     </footer>
   </body>

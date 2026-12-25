@@ -39,49 +39,29 @@
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <meta name="theme-color" content="#2c3e4a">
+    <meta name="theme-color" content="#0f5463">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="../styles.css">
-    <script src="../theme.js" defer></script>
     <script src="../nav.js" defer></script>
   </head>
   <body class="booking-page">
-    <div id="topbar">
-      <aside
-        class="site-notice"
-        aria-label="Obaveštenje o radu ordinacije"
-        style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
-      >
-        <strong>Praznično radno vreme:</strong> Od 2. januara radimo po uobičajenom rasporedu. U hitnim slučajevima, ili ako vam je potreban lek, pišite nam na: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
-      </aside>
-      <nav aria-label="Glavna navigacija">
-        <a href="index.html" class="nav-brand">Bőrgyógyász<span>.at</span></a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#magankendeles">Naša ordinacija</a></li>
-          <li><a href="index.html#arlista">Cenovnik</a></li>
-          <li><a href="index.html#gyik">Česta pitanja</a></li>
-          <li><a href="index.html#kapcsolat">Kontakt</a></li>
-          <li><a href="idopont.html" class="nav-cta" aria-current="page">Termin</a></li>
-          <li class="language-links">
-            <a href="../idopont.html" lang="hu">HU</a>
-            <a href="../en/idopont.html" lang="en">EN</a>
-            <a href="idopont.html" lang="sr-Latn" aria-current="page">SR</a>
-            <a href="../ro/idopont.html" lang="ro">RO</a>
-          </li>
-        </ul>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="Meni"
-          aria-controls="nav-links"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+    <aside class="site-notice" aria-label="Obaveštenje o radu ordinacije">
+      <strong>Praznično radno vreme:</strong> Od 2. januara radimo po uobičajenom rasporedu. U hitnim slučajevima, ili ako vam je potreban lek, pišite nam na: <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
+    </aside>
+    <div class="band">
+      <header class="site-header wrap">
+        <a href="index.html" class="brand">Bőrgyógyász<span>.at</span></a>
+        <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="index.html#magankendeles">Ordinacija</a>
+        <a href="index.html#arlista">Cenovnik</a>
+        <a href="index.html#gyik">Pitanja</a>
+        <a href="index.html#kapcsolat">Kontakt</a>
+        </nav>
+        <a href="idopont.html" class="header-cta" aria-current="page">Termin</a>
+      </header>
     </div>
 
-    <main style="padding-top: var(--topbar-height, 4.5rem);">
+    <main>
       <header class="page-header">
         <span class="section-tag">Zakazivanje</span>
         <h1 class="page-title">Zakazivanje termina</h1>
@@ -114,38 +94,15 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="footer-logo" href="index.html">Bőrgyógyász<span>.at</span></a>
-          <p>Privatna dermatološka ordinacija u centru Segedina, uz ličnu pažnju i savremene metode lečenja.</p>
-          <span class="footer-location">6721 Szeged · Szent István tér 13</span>
-        </div>
-        <div class="footer-column">
-          <h2>Otkrijte</h2>
-          <ul>
-            <li><a href="index.html#magankendeles">Naša ordinacija</a></li>
-            <li hidden><a href="index.html#velemenyek">Utisci</a></li>
-            <li><a href="index.html#arlista">Cenovnik</a></li>
-            <li><a href="index.html#gyik">Česta pitanja</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h2>Kontakt</h2>
-          <ul>
-            <li><a href="index.html#kapcsolat">Kontaktirajte nas</a></li>
-            <li><a href="tel:+3662425054">+36 62 425 054</a></li>
-            <li><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></li>
-          </ul>
-        </div>
-        <div class="footer-appointment">
-          <span class="footer-eyebrow">Sledeći korak</span>
-          <h2>Zakažite dermatološki pregled.</h2>
-          <a class="footer-cta" href="idopont.html">Zakažite termin <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Pokreće J3RC3K</p>
-        <a href="GDPR.html">Obaveštenje o privatnosti</a>
+      <div class="wrap">
+        <span>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</span>
+        <nav aria-label="Izbor jezika">
+          <a href="../idopont.html" lang="hu" aria-label="Magyar">HU</a>
+          <a href="../en/idopont.html" lang="en" aria-label="English">EN</a>
+          <a href="idopont.html" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
+          <a href="../ro/idopont.html" lang="ro" aria-label="Română">RO</a>
+        </nav>
+        <a href="GDPR.html">Obaveštenje o zaštiti podataka</a>
       </div>
     </footer>
 

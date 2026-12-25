@@ -1,81 +1,61 @@
 (() => {
-  const toggle = document.getElementById("nav-toggle");
-  const links = document.getElementById("nav-links");
-  if (toggle && links) {
-    const setMenuState = (isOpen) => {
-      links.classList.toggle("open", isOpen);
-      toggle.setAttribute("aria-expanded", String(isOpen));
-    };
-    toggle.addEventListener("click", () =>
-      setMenuState(!links.classList.contains("open")),
-    );
-    document
-      .querySelectorAll(".nav-links a")
-      .forEach((link) =>
-        link.addEventListener("click", () => setMenuState(false)),
-      );
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && links.classList.contains("open")) {
-        setMenuState(false);
-        toggle.focus();
-      }
-    });
-  }
-
-  const topbar = document.getElementById("topbar");
-  const hero = document.getElementById("hero");
-  if (topbar) {
-    const syncTopbarHeight = () => {
-      const height = `${topbar.offsetHeight}px`;
-      document.documentElement.style.setProperty("--topbar-height", height);
-      if (hero) hero.style.paddingTop = height;
-    };
-    syncTopbarHeight();
-    window.addEventListener("resize", syncTopbarHeight);
-    window.addEventListener("load", syncTopbarHeight);
-  }
-
   const copyrightYear = document.getElementById("copyright-year");
   if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
 
-  const timeZone = "Europe/Budapest";
-  const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    weekday: "long",
-  });
-  const updateCurrentDay = (now) => {
-    const currentWeekday = weekdayFormatter.format(now).toLowerCase();
-    document.querySelectorAll(".hours-table tr[data-weekday]").forEach((row) => {
-      const isCurrentDay = row.dataset.weekday === currentWeekday;
-      row.classList.toggle("current-day", isCurrentDay);
-      if (isCurrentDay) row.setAttribute("aria-current", "date");
-      else row.removeAttribute("aria-current");
-    });
-  };
-  updateCurrentDay(new Date());
-
-  const budapestTime = document.getElementById("budapest-time");
-  if (budapestTime) {
-    const formatter = new Intl.DateTimeFormat("en-CA", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-    });
-    const updateBudapestTime = () => {
-      const now = new Date();
-      const parts = Object.fromEntries(
-        formatter.formatToParts(now).map(({ type, value }) => [type, value]),
-      );
-      budapestTime.textContent = `Szegedi idő: ${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
-      budapestTime.dateTime = now.toISOString();
-      updateCurrentDay(now);
-    };
-
-    updateBudapestTime();
-    window.setInterval(updateBudapestTime, 60_000);
+  const weekday = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Budapest", weekday: "long" })
+    .format(new Date())
+    .toLowerCase();
+  const today = document.querySelector(`.hours [data-weekday="${weekday}"]`);
+  if (today) {
+    today.classList.add("current-day");
+    today.setAttribute("aria-current", "date");
   }
+
+  // Árlista: kategóriaváltás és keresés. JavaScript nélkül minden kategória látszik.
+  const prices = document.getElementById("arlista");
+  if (!prices) return;
+  const groups = [...prices.querySelectorAll(".price-group")];
+  const buttons = [...prices.querySelectorAll(".cats button")];
+  const search = prices.querySelector("input[type=search]");
+  const found = prices.querySelector(".found-heading");
+  const empty = prices.querySelector(".price-empty");
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let selected = 0;
+
+  const render = () => {
+    const query = plain(search.value.trim());
+    let count = 0;
+    groups.forEach((group, index) => {
+      let matches = 0;
+      group.querySelectorAll(".price-row").forEach((row) => {
+        const text = `${group.querySelector("h3").textContent} ${row.querySelector(".price-name").textContent}`;
+        const match = !query || plain(text).includes(query);
+        row.hidden = !match;
+        const extra = row.querySelector(".price-extra");
+        if (extra) extra.hidden = !query;
+        if (match) matches += 1;
+      });
+      group.hidden = query ? matches === 0 : index !== selected;
+      group.querySelector("h3").hidden = Boolean(query);
+      const note = group.querySelector(".group-note");
+      if (note) note.hidden = Boolean(query);
+      if (query) count += matches;
+    });
+    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(!query && index === selected)));
+    found.hidden = !query;
+    found.textContent = `${found.dataset.label}: ${count}`;
+    empty.hidden = !query || count > 0;
+  };
+
+  buttons.forEach((button, index) =>
+    button.addEventListener("click", () => {
+      selected = index;
+      search.value = "";
+      render();
+    }),
+  );
+  search.addEventListener("input", render);
+  document.documentElement.classList.add("js");
+  prices.querySelectorAll("[data-needs-js]").forEach((element) => (element.hidden = false));
+  render();
 })();

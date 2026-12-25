@@ -84,525 +84,335 @@
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <meta name="theme-color" content="#2c3e4a">
+    <meta name="theme-color" content="#0f5463">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="../styles.css">
-    <script src="../theme.js" defer></script>
-    <script src="../reviews.js" defer></script>
     <script src="../nav.js" defer></script>
   </head>
-  <body data-reviews-locale="sr">
-    <div id="topbar">
-      <aside
-        class="site-notice"
-        aria-label="Obaveštenje o radu ordinacije"
-        style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
-      >
-        <strong>Praznično radno vreme:</strong> Od 2. januara radimo po uobičajenom rasporedu. U hitnim slučajevima, ili ako vam je potreban lek, pišite nam na: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
-      </aside>
-      <nav aria-label="Glavna navigacija">
-        <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
-        <ul class="nav-links" id="nav-links">
-           <li><a href="#magankendeles">Naša ordinacija</a></li>
-           <li hidden><a href="#velemenyek">Utisci</a></li>
-           <li><a href="#arlista">Cenovnik</a></li>
-          <li><a href="#gyik">Česta pitanja</a></li>
-          <li><a href="#kapcsolat">Kontakt</a></li>
-          <li>
-            <a href="idopont.html" class="nav-cta">Termin</a>
-          </li>
-          <li class="language-links">
-            <a href="../index.html" lang="hu">HU</a>
-            <a href="../en/index.html" lang="en">EN</a>
-            <a href="index.html" lang="sr-Latn" aria-current="page">SR</a>
-            <a href="../ro/index.html" lang="ro">RO</a>
-          </li>
-        </ul>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="Meni"
-          aria-controls="nav-links"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+  <body>
+    <aside class="site-notice" aria-label="Obaveštenje o radu ordinacije">
+      <strong>Praznično radno vreme:</strong> Od 2. januara radimo po uobičajenom rasporedu. U hitnim slučajevima, ili ako vam je potreban lek, pišite nam na: <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
+    </aside>
+    <div id="top" class="band">
+      <header class="site-header wrap">
+        <a href="#top" class="brand">Bőrgyógyász<span>.at</span></a>
+        <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="#magankendeles">Ordinacija</a>
+        <a href="#arlista">Cenovnik</a>
+        <a href="#gyik">Pitanja</a>
+        <a href="#kapcsolat">Kontakt</a>
+        </nav>
+        <a href="idopont.html" class="header-cta">Termin</a>
+      </header>
+      <section class="hero wrap" id="hero">
+        <div class="hero-copy">
+          <h1>dr Judit Krizsa <span>dermatolog</span></h1>
+          <p>Privatna dermatološka ordinacija u samom centru Segedina. Stručna nega na visokom nivou, savremenim metodama i uz individualnu pažnju.</p>
+          <div class="actions">
+            <a href="idopont.html" class="button button-peach">Zakažite termin</a>
+            <a href="tel:+3662425054" class="button button-ghost">+36&nbsp;62&nbsp;425&nbsp;054</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg aria-hidden="true" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="286" stroke="#6fa3ad" stroke-width="12" pathLength="360" stroke-dasharray="0.4 2.6" stroke-dashoffset="0.2"></circle>
+            <circle cx="300" cy="300" r="282" stroke="#ffb8a1" stroke-width="22" pathLength="360" stroke-dasharray="0.8 29.2" stroke-dashoffset="0.4"></circle>
+          </svg>
+          <img src="../portre.jpg" alt="Portret dr Judit Krizsa" width="668" height="668" fetchpriority="high" decoding="async">
+        </div>
+      </section>
     </div>
     <main>
-      <section class="hero" id="hero">
-        <div class="hero-left">
-          <span class="hero-tag">Segedin — Privatna ordinacija</span>
-          <h1>dr Judit Krizsa<br><em>Dermatolog</em></h1>
-          <p class="hero-sub">
-            Privatna dermatološka ordinacija u srcu centra grada. Visok nivo
-            stručne nege, savremenim metodama i uz individualnu pažnju.
-          </p>
-          <div class="hero-actions">
-            <a href="idopont.html" class="btn-primary"
-              >Zakažite termin</a
-            ><a href="#arlista" class="btn-outline">Cenovnik</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <img
-            src="../banner.jpg"
-            alt="Dermatološka ordinacija dr Judit Krizsa"
-            width="1500"
-            height="1500"
-            fetchpriority="high"
-            decoding="async"
-          >
+      <section class="hours" aria-label="Radno vreme">
+        <div class="wrap">
+          <h2>Kada radimo?</h2>
+          <dl>
+          <div data-weekday="monday"><dt>Ponedeljak</dt><dd>10–14</dd></div>
+          <div data-weekday="tuesday" class="closed"><dt>Utorak</dt><dd>zatvoreno</dd></div>
+          <div data-weekday="wednesday"><dt>Sreda</dt><dd>10–14</dd></div>
+          <div data-weekday="thursday"><dt>Četvrtak</dt><dd>10–14</dd></div>
+          <div data-weekday="friday"><dt>Petak</dt><dd>10–14</dd></div>
+          <div data-weekday="saturday"><dt>Subota</dt><dd>10–13</dd></div>
+          <div data-weekday="sunday" class="closed"><dt>Nedelja</dt><dd>zatvoreno</dd></div>
+          </dl>
         </div>
       </section>
-      <section id="magankendeles">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-aside">
-              <div class="section-header">
-                <span class="section-tag">Predstavljanje</span>
-                <h2 class="section-title">O našoj<br><em>ordinaciji</em></h2>
-              </div>
-              <div class="about-card">
-                <div class="about-card-title">Kontakt podaci</div>
-                <div class="info-row">
-                  <span class="info-label">Adresa</span
-                  ><span class="info-value"
-                    >6721 Szeged, Szent István tér 13</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Telefon</span
-                  ><span class="info-value"
-                    ><a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">E-pošta</span
-                  ><span class="info-value"
-                    ><a href="mailto:info@borgyogyasz.at"
-                      >info@borgyogyasz.at</a
-                    ></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Pristup</span
-                  ><span class="info-value"
-                    >Dostupno javnim prevozom i automobilom. Ulaz je
-                    pristupačan osobama sa invaliditetom.</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Plaćanje</span
-                  ><span class="info-value"
-                    >Gotovina i platna kartica (PayPass)</span
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="about-text">
-              <p>
-                Dobro došli u privatnu dermatološku ordinaciju dr Judit Krizsa —
-                mesto gde se susreću najsavremenije metode i lična pažnja.
-              </p>
-              <p>
-                Naš cilj je da najmodernijim metodama i opremom, uz najviši
-                stručni standard, pružimo dermatološku negu. Naša ordinacija se
-                nalazi u Segedinu, u srcu centra grada, na adresi Szent István tér
-                13, i lako je dostupna javnim prevozom i automobilom — ulaz je
-                pristupačan osobama sa invaliditetom.
-              </p>
-              <p>
-                Dogovaranje termina je jednostavno: pacijenti mogu zakazati na
-                recepciji, telefonom ili putem interneta, kako bi što pre i bez
-                poteškoća dobili potrebnu negu.
-              </p>
-              <p>
-                U našem radu potrebe i zahtevi pacijenta uvek su u središtu
-                pažnje. Pored lekarskih pregleda, po potrebi pružamo i kozmetičke
-                tretmane i savetovanje. Nadamo se da ćete kod nas imati prijatno
-                iskustvo.
-              </p>
-              <a href="#kapcsolat" class="btn-outline">Kontakt</a>
-            </div>
-          </div>
+      <section id="magankendeles" class="split wrap">
+        <h2>Gde se savremene metode i lična pažnja susreću.</h2>
+        <div class="about-copy">
+          <p>Naš cilj je da dermatološku negu pružamo na najvišem stručnom nivou, uz najsavremenije metode i opremu. Preglede lično obavlja specijalista dermatolog dr Judit Krizsa.</p>
+          <p>Zakazivanje je jednostavno: možete se prijaviti na recepciji, telefonom ili onlajn, kako biste što pre i bez poteškoća dobili potrebnu negu.</p>
+          <p>U našem radu potrebe pacijenta uvek su na prvom mestu. Pored lekarskih pregleda, po želji nudimo i kozmetičke tretmane i savetovanje.</p>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section" hidden>
-        <div class="container reviews-container">
-          <div class="reviews-heading">
-            <span class="section-tag">Recenzije</span>
-            <h2 class="section-title">Mišljenja naših<br><em>pacijenata</em></h2>
-            <p class="reviews-intro">
-              Poverenje i zadovoljstvo naših pacijenata za nas su najveće priznanje.
-            </p>
-          </div>
-          <div class="rating-summary" aria-label="Prosečna ocena 4,8 zvezdica na osnovu 65 Google recenzije">
-            <strong class="rating-score">4,8</strong>
-            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Na osnovu 65 Google recenzije</span>
-          </div>
-          <p class="reviews-note">
-            U nastavku smo izdvojili nekoliko recenzija. Cenimo svaku povratnu informaciju, pa i kritiku. Sve recenzije možete pročitati ovde: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
-          </p>
-        </div>
-        <div class="reviews-marquee" aria-label="Mišljenja pacijenata">
-          <div class="reviews-track" id="reviews-track"></div>
-        </div>
-        <div class="container">
-          <p class="reviews-source">Recenzije su preuzete sa Google-a; ne proveravamo njihove autore. Neke recenzije su skraćene i prevedene.</p>
-        </div>
-      </section>
-      <section id="arlista">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Usluge</span>
-            <h2 class="section-title">Cenovnik i<br><em>tretmani</em></h2>
-          </div>
-          <p class="price-notice"><strong>Promena cena:</strong> Nove cene važe od 1. januara 2027.</p>
-          <div class="price-table-wrap">
-            <div class="pt-group">
-              <div class="pt-group-header">Osnovne usluge</div>
-              <div class="pt-row">
-                <span class="pt-name">Konsultacija <span class="pt-note">(pregled dva problema, savetovanje, izdavanje recepta)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Pregled mladeža <span class="pt-note">(skrining, dermatoskopska analiza, savetovanje)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Telemedicina</span><span class="pt-price">33 000 Ft</span>
-              </div>
+      <section id="arlista" class="prices">
+        <div class="wrap">
+          <div class="prices-head">
+            <div class="prices-title">
+              <h2>Cenovnik 2027</h2>
+              <p>Nove cene važe od 1. januara 2027.</p>
             </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Intervencije <span class="pt-group-note">(cene po komadu, uz cenu konsultacije; * izvodi se elektrokauterom)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermalna cista, ispod 1 cm*</span><span class="pt-price">4 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermalna cista, iznad 1 cm*</span><span class="pt-price">6 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epilacija</span><span class="pt-price">6 000 Ft / dlaka</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Fibrom*</span><span class="pt-price">1 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Davanje injekcije</span><span class="pt-price">8 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Anestezija lidokainom</span><span class="pt-price">besplatno</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Promena na koži izazvana suncem* <span class="pt-note">(solarna keratoza)</span></span><span class="pt-price">4 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Paukoliko proširenje krvnih sudova* <span class="pt-note">(naevus araneus)</span></span><span class="pt-price">6 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Ksantelazma kapka*</span><span class="pt-price">6 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Virusna bradavica*</span><span class="pt-price">4 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Virusna bradavica na glavi, nadlanici, tabanu, genitalijama*</span><span class="pt-price">6 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Zatvoreni i otvoreni komedoni* <span class="pt-note">(WHC/BHC)</span></span><span class="pt-price">4 000 Ft / kom.</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Dodatne usluge</div>
-              <div class="pt-row">
-                <span class="pt-name">Izdavanje lekarskog izveštaja na engleskom jeziku</span><span class="pt-price">besplatno</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Kontrolni pregled po pozivu specijaliste</span><span class="pt-price">besplatno</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Obnavljanje recepta <span class="pt-note">(u roku od 3 meseca, bez pregleda)</span></span><span class="pt-price">5 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Davanje vakcine Gardasil 9 (HPV) <span class="pt-note">(prvi put se naplaćuje zajedno sa konsultacijom, a za 2. i 3. dozu samo davanje vakcine; naredne termine određuje ordinacija; cena vakcine nije uključena)</span></span><span class="pt-price">8 000 Ft / doza</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Hirurgija</div>
-              <div class="pt-row">
-                <span class="pt-name">Hirurška konsultacija <span class="pt-note">(obavezna pre operacije; cena operacije nije uključena)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Hirurško uklanjanje promene <span class="pt-note">(ekscizija, promena zavoja, skidanje konaca, histopatologija)</span></span><span class="pt-price">95 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Hirurško uklanjanje promene na glavi ili intimnoj regiji</span><span class="pt-price">115 000 Ft / kom.</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Dopunska histopatološka analiza <span class="pt-note">(o potrebi odlučuje mišljenje histopatologa)</span></span><span class="pt-price">individualna ponuda</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Estetski tretmani</div>
-              <div class="pt-row">
-                <span class="pt-name">Biolifting <span class="pt-note">(tretman za zatezanje kože lica)</span></span><span class="pt-price">75 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Dubinsko čišćenje lica <span class="pt-note">(vakuumski tretman za masnu kožu sklonu aknama)</span></span><span class="pt-price">68 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oksigensko podmlađivanje lica – osnovno <span class="pt-note">(sa hijaluronskom kiselinom)</span></span><span class="pt-price">72 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oksigensko podmlađivanje lica – intenzivno <span class="pt-note">(sa hijaluronskom kiselinom i boosterom – dodatni koncentrat aktivnih sastojaka)</span></span><span class="pt-price">85 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Laserski tretmani <span class="pt-group-note">(početne cene za 1 tretman; tačna cena zavisi od broja impulsa, na osnovu lične konsultacije)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Manja regija</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Celo lice</span><span class="pt-price">100 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group pt-group-last">
-              <div class="pt-group-header">Lasersko uklanjanje dlačica <span class="pt-group-note">(početne cene za 1 tretman; tačna cena zavisi od broja impulsa, na osnovu lične konsultacije)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Nausnice</span><span class="pt-price">50 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Brada</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Pazuh</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Bikini zona</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Kolena</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Veća površina tela <span class="pt-note">(potkolenice, butine; na osnovu lične konsultacije)</span></span><span class="pt-price">individualna ponuda</span>
-              </div>
-            </div>
-             <div class="pt-disclaimer">
-              Važi od 1. januara 2027. do daljeg. Naše usluge pružamo isključivo fizičkim licima. Nismo u mogućnosti
-              da izdajemo račune pravnim licima, kao što su zdravstveni fondovi
-              ili preduzeća.
+            <div class="price-search" data-needs-js hidden>
+              <label for="kereso">Pretraga tretmana</label>
+              <input id="kereso" type="search" placeholder="npr. bradavica">
             </div>
           </div>
-          <div class="prices-actions">
-            <a href="../arlista.pdf" class="btn-outline"
-              >Kompletan cenovnik (PDF)</a
-            ><a href="idopont.html" class="btn-primary"
-              >Zakažite termin</a
-            >
+          <div class="prices-body">
+            <div class="cats" role="group" aria-label="Grupe tretmana" data-needs-js hidden>
+              <button type="button" aria-pressed="true">Osnovne usluge</button>
+              <button type="button" aria-pressed="false">Intervencije</button>
+              <button type="button" aria-pressed="false">Hirurgija</button>
+              <button type="button" aria-pressed="false">Estetski tretmani</button>
+              <button type="button" aria-pressed="false">Laserski tretmani</button>
+              <button type="button" aria-pressed="false">Lasersko uklanjanje dlačica</button>
+              <button type="button" aria-pressed="false">Dodatne usluge</button>
+            </div>
+            <div class="price-panel" aria-live="polite">
+              <h3 class="found-heading" data-label="Rezultati" hidden></h3>
+            <div class="price-group">
+              <h3>Osnovne usluge</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Konsultacija<span class="price-sub"><span class="price-extra" hidden>Osnovne usluge · </span>pregled dva problema, savetovanje, izdavanje recepta</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Pregled mladeža<span class="price-sub"><span class="price-extra" hidden>Osnovne usluge · </span>skrining, dermatoskopska analiza, savetovanje</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Telemedicina<span class="price-sub price-extra" hidden>Osnovne usluge</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Intervencije</h3>
+              <p class="group-note">Cene po komadu, uz cenu konsultacije; * izvodi se elektrokauterom</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Epidermalna cista, ispod 1 cm*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">4 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epidermalna cista, iznad 1 cm*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">6 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epilacija<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">6 000 Ft<span> / dlaka</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Fibrom*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">1 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Davanje injekcije<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">8 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Anestezija lidokainom<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">besplatno</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Promena na koži izazvana suncem*<span class="price-sub"><span class="price-extra" hidden>Intervencije, uz cenu konsultacije · </span>solarna keratoza</span></div>
+                  <div class="price-value">4 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Paukoliko proširenje krvnih sudova*<span class="price-sub"><span class="price-extra" hidden>Intervencije, uz cenu konsultacije · </span>naevus araneus</span></div>
+                  <div class="price-value">6 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Ksantelazma kapka*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">6 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Virusna bradavica*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">4 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Virusna bradavica na glavi, nadlanici, tabanu, genitalijama*<span class="price-sub price-extra" hidden>Intervencije, uz cenu konsultacije</span></div>
+                  <div class="price-value">6 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Zatvoreni i otvoreni komedoni*<span class="price-sub"><span class="price-extra" hidden>Intervencije, uz cenu konsultacije · </span>WHC/BHC</span></div>
+                  <div class="price-value">4 000 Ft<span> / kom.</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Hirurgija</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Hirurška konsultacija<span class="price-sub"><span class="price-extra" hidden>Hirurgija · </span>obavezna pre operacije; cena operacije nije uključena</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Hirurško uklanjanje promene<span class="price-sub"><span class="price-extra" hidden>Hirurgija · </span>ekscizija, promena zavoja, skidanje konaca, histopatologija</span></div>
+                  <div class="price-value">95 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Hirurško uklanjanje promene na glavi ili intimnoj regiji<span class="price-sub price-extra" hidden>Hirurgija</span></div>
+                  <div class="price-value">115 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Dopunska histopatološka analiza<span class="price-sub"><span class="price-extra" hidden>Hirurgija · </span>o potrebi odlučuje mišljenje histopatologa</span></div>
+                  <div class="price-value">individualna ponuda</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Estetski tretmani</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Biolifting<span class="price-sub"><span class="price-extra" hidden>Estetski tretmani · </span>tretman za zatezanje kože lica</span></div>
+                  <div class="price-value">75 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Dubinsko čišćenje lica<span class="price-sub"><span class="price-extra" hidden>Estetski tretmani · </span>vakuumski tretman za masnu kožu sklonu aknama</span></div>
+                  <div class="price-value">68 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oksigensko podmlađivanje lica – osnovno<span class="price-sub"><span class="price-extra" hidden>Estetski tretmani · </span>sa hijaluronskom kiselinom</span></div>
+                  <div class="price-value">72 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oksigensko podmlađivanje lica – intenzivno<span class="price-sub"><span class="price-extra" hidden>Estetski tretmani · </span>sa hijaluronskom kiselinom i boosterom – dodatni koncentrat aktivnih sastojaka</span></div>
+                  <div class="price-value">85 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Laserski tretmani</h3>
+              <p class="group-note">Početne cene za 1 tretman; tačna cena zavisi od broja impulsa, na osnovu lične konsultacije</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Manja regija<span class="price-sub price-extra" hidden>Laserski tretmani, početna cena po tretmanu</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Celo lice<span class="price-sub price-extra" hidden>Laserski tretmani, početna cena po tretmanu</span></div>
+                  <div class="price-value">100 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Lasersko uklanjanje dlačica</h3>
+              <p class="group-note">Početne cene za 1 tretman; tačna cena zavisi od broja impulsa, na osnovu lične konsultacije</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Nausnice<span class="price-sub price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu</span></div>
+                  <div class="price-value">50 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Brada<span class="price-sub price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Pazuh<span class="price-sub price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Bikini zona<span class="price-sub price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Kolena<span class="price-sub price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Veća površina tela<span class="price-sub"><span class="price-extra" hidden>Lasersko uklanjanje dlačica, početna cena po tretmanu · </span>potkolenice, butine; na osnovu lične konsultacije</span></div>
+                  <div class="price-value">individualna ponuda</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Dodatne usluge</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Izdavanje lekarskog izveštaja na engleskom jeziku<span class="price-sub price-extra" hidden>Dodatne usluge</span></div>
+                  <div class="price-value">besplatno</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Kontrolni pregled po pozivu specijaliste<span class="price-sub price-extra" hidden>Dodatne usluge</span></div>
+                  <div class="price-value">besplatno</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Obnavljanje recepta<span class="price-sub"><span class="price-extra" hidden>Dodatne usluge · </span>u roku od 3 meseca, bez pregleda</span></div>
+                  <div class="price-value">5 000 Ft<span> / kom.</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Davanje vakcine Gardasil 9 (HPV)<span class="price-sub"><span class="price-extra" hidden>Dodatne usluge · </span>prvi put se naplaćuje zajedno sa konsultacijom, a za 2. i 3. dozu samo davanje vakcine; naredne termine određuje ordinacija; cena vakcine nije uključena</span></div>
+                  <div class="price-value">8 000 Ft<span> / doza</span></div>
+                </div>
+              </div>
+            </div>
+              <p class="price-empty" hidden>U cenovniku nema tretmana sa tim nazivom. Pozovite nas: <a href="tel:+3662425054">+36 62 425 054</a></p>
+            </div>
+          </div>
+          <div class="prices-foot">
+            <p>Cene važe do daljeg. Naše usluge pružamo isključivo fizičkim licima. Nismo u mogućnosti da izdajemo račune pravnim licima, kao što su zdravstveni fondovi ili preduzeća.</p>
+            <a href="../arlista.pdf" class="button button-line">Ceo cenovnik (PDF, na mađarskom)</a>
           </div>
         </div>
       </section>
-      <section id="gyik">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Informacije</span>
-            <h2 class="section-title">
-              Često <em>postavljana</em><br>pitanja
-            </h2>
-          </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3 class="faq-q">Mogu li platiti platnom karticom?</h3>
-              <p class="faq-a">
-                Da, u našoj ordinaciji možete platiti i platnom karticom — i
-                PayPass-om (beskontaktnim plaćanjem).
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Da li je potrebno unapred zakazati termin?</h3>
-              <p class="faq-a">
-                Da, potrebno je zakazati termin unapred. Možete ga zakazati
-                onlajn, telefonom ili na recepciji.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Ko obavlja preglede?</h3>
-              <p class="faq-a">
-                Preglede lično obavlja specijalista dermatolog dr Judit Krizsa.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Da li izdajete račun na preduzeće?</h3>
-              <p class="faq-a">
-                Račun možemo izdati isključivo fizičkim licima. Nažalost, nismo
-                u mogućnosti da izdajemo račun na preduzeće ili broj zdravstvenog
-                fonda.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Kako se dolazi do ordinacije?</h3>
-              <p class="faq-a">
-                Nalazimo se u centru Segedina, na adresi Szent István tér 13.
-                Lako smo dostupni javnim prevozom i automobilom. Ulaz je
-                pristupačan osobama sa invaliditetom.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Gde mogu pronaći obaveštenja?</h3>
-              <p class="faq-a">
-                Obaveštenje o zaštiti podataka dostupno je na
-                <a href="GDPR.html">stranici o GDPR-u</a>.
-              </p>
-            </article>
-          </div>
+      <section id="gyik" class="split wrap">
+        <h2>Često postavljana pitanja</h2>
+        <div class="faq">
+          <details open>
+            <summary>Da li je potrebno unapred zakazati termin?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Da, potrebno je zakazati termin unapred. Možete ga zakazati onlajn, telefonom ili na recepciji.</p>
+          </details>
+          <details>
+            <summary>Mogu li platiti platnom karticom?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Da, u našoj ordinaciji možete platiti i platnom karticom — i PayPass-om (beskontaktnim plaćanjem).</p>
+          </details>
+          <details>
+            <summary>Ko obavlja preglede?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Preglede lično obavlja specijalista dermatolog dr Judit Krizsa.</p>
+          </details>
+          <details>
+            <summary>Da li izdajete račun na preduzeće?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Račun možemo izdati isključivo fizičkim licima. Nažalost, nismo u mogućnosti da izdajemo račun na preduzeće ili broj zdravstvenog fonda.</p>
+          </details>
+          <details>
+            <summary>Kako se dolazi do ordinacije?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Nalazimo se u centru Segedina, na adresi Szent István tér 13. Lako smo dostupni javnim prevozom i automobilom. Ulaz je pristupačan osobama sa invaliditetom.</p>
+          </details>
+          <details>
+            <summary>Gde mogu pronaći obaveštenja?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Obaveštenje o zaštiti podataka dostupno je na <a href="GDPR.html">stranici o GDPR-u</a>.</p>
+          </details>
         </div>
       </section>
-      <section id="kapcsolat">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Kontakt podaci</span>
-            <h2 class="section-title">
-              Kontaktirajte <em>nas</em>
-            </h2>
+      <section id="kapcsolat" class="contact">
+        <div class="wrap">
+          <div class="contact-cta">
+            <h2>Zakažite svoj pregled.</h2>
+            <a href="idopont.html" class="button button-teal">Zakažite termin</a>
           </div>
-          <div class="contact-grid">
-            <div>
-              <div class="contact-info-block">
-                <div class="contact-label">Adresa</div>
-                <div class="contact-value">
-                  6721 Szeged, Szent István tér 13
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Telefon</div>
-                <div class="contact-value">
-                  <a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">E-pošta</div>
-                <div class="contact-value">
-                  <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Radno vreme</div>
-                <div class="contact-value">
-                  <table class="hours-table">
-                    <tbody>
-                      <tr data-weekday="monday">
-                        <th scope="row">Ponedeljak</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="tuesday">
-                        <th scope="row">Utorak</th>
-                        <td>zatvoreno</td>
-                      </tr>
-                      <tr data-weekday="wednesday">
-                        <th scope="row">Sreda</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="thursday">
-                        <th scope="row">Četvrtak</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="friday">
-                        <th scope="row">Petak</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="saturday">
-                        <th scope="row">Subota</th>
-                        <td>10:00 – 13:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="sunday">
-                        <th scope="row">Nedelja</th>
-                        <td>zatvoreno</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div class="hours-note">
-                    Radno vreme se može promeniti. Neophodno je zakazivanje
-                    unapred.
-                  </div>
-                  <div class="timezone-notice" role="note">
-                    Pažnja: Radno vreme je prikazano po vremenu u Segedinu
-                    (vremenska zona Europe/Budapest).
-                  </div>
-                </div>
-              </div>
+          <address>
+            <a href="tel:+3662425054" class="phone">+36 62 425 054</a>
+            <a href="mailto:info@borgyogyasz.at" class="mail">info@borgyogyasz.at</a>
+            <div class="where"><strong>6721 Segedin, Szent István tér 13.</strong><br>Lako se stiže javnim prevozom i automobilom, ulaz je pristupačan. Plaćanje gotovinom ili karticom.</div>
+            <div class="maps">
+              <a href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13" target="_blank" rel="noopener noreferrer">Apple Maps</a>
             </div>
-            <div>
-              <div class="contact-map-placeholder">
-                <img
-                  src="../rendelo.jpg"
-                  alt="Ordinacija"
-                  width="1448"
-                  height="1086"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="map-address">Szeged, Szent István tér 13</div>
-                <div>
-                  <a
-                    href="idopont.html"
-                    class="btn-primary"
-                    >Zakažite termin</a
-                  >
-                  <div class="social-links contact-actions">
-                    <a
-                      href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >📍 Google Maps</a
-                    ><a
-                      href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >🗺 Apple Maps</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </address>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="footer-logo" href="#hero">Bőrgyógyász<span>.at</span></a>
-          <p>Privatna dermatološka ordinacija u centru Segedina, uz ličnu pažnju i savremene metode lečenja.</p>
-          <span class="footer-location">6721 Szeged · Szent István tér 13</span>
-        </div>
-        <div class="footer-column">
-          <h2>Otkrijte</h2>
-          <ul>
-            <li><a href="#magankendeles">Naša ordinacija</a></li>
-            <li hidden><a href="#velemenyek">Utisci</a></li>
-            <li><a href="#arlista">Cenovnik</a></li>
-            <li><a href="#gyik">Česta pitanja</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h2>Kontakt</h2>
-          <ul>
-            <li><a href="#kapcsolat">Kontaktirajte nas</a></li>
-            <li><a href="tel:+3662425054">+36 62 425 054</a></li>
-            <li><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></li>
-          </ul>
-        </div>
-        <div class="footer-appointment">
-          <span class="footer-eyebrow">Sledeći korak</span>
-          <h2>Zakažite dermatološki pregled.</h2>
-          <a class="footer-cta" href="idopont.html">Zakažite termin <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Pokreće J3RC3K</p>
-        <a href="GDPR.html">Obaveštenje o privatnosti</a>
+      <div class="wrap">
+        <span>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</span>
+        <nav aria-label="Izbor jezika">
+          <a href="../index.html" lang="hu" aria-label="Magyar">HU</a>
+          <a href="../en/index.html" lang="en" aria-label="English">EN</a>
+          <a href="index.html" lang="sr-Latn" aria-label="Srpski" aria-current="page">SR</a>
+          <a href="../ro/index.html" lang="ro" aria-label="Română">RO</a>
+        </nav>
+        <a href="GDPR.html">Obaveštenje o zaštiti podataka</a>
       </div>
     </footer>
   </body>

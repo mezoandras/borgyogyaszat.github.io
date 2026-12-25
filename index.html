@@ -76,526 +76,334 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#2c3e4a">
+    <meta name="theme-color" content="#0f5463">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="styles.css">
-    <script src="theme.js" defer></script>
-    <script src="reviews.js" defer></script>
     <script src="nav.js" defer></script>
   </head>
-  <body data-reviews-locale="hu">
-    <div id="topbar">
-      <aside
-        class="site-notice"
-        aria-label="Rendelési értesítés"
-        style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
-      >
-        <strong>Ünnepi nyitvatartás:</strong> Január 2-től a megszokott rendben várjuk Önöket. Sürgős esetben, vagy ha gyógyszerre van szüksége, kérjük, írjon nekünk e-mailben: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
-      </aside>
-      <nav aria-label="Fő navigáció">
-        <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
-        <ul class="nav-links" id="nav-links">
-           <li><a href="#magankendeles">Rendelőnk</a></li>
-           <li hidden><a href="#velemenyek">Vélemények</a></li>
-           <li><a href="#arlista">Árlista</a></li>
-          <li><a href="#gyik">GY.I.K.</a></li>
-          <li><a href="#kapcsolat">Kapcsolat</a></li>
-          <li>
-            <a href="idopont.html" class="nav-cta"
-              >Időpont</a
-            >
-          </li>
-          <li class="language-links">
-            <a href="index.html" lang="hu" aria-current="page">HU</a>
-            <a href="en/index.html" lang="en">EN</a>
-            <a href="sr/index.html" lang="sr-Latn">SR</a>
-            <a href="ro/index.html" lang="ro">RO</a>
-          </li>
-        </ul>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="Menü"
-          aria-controls="nav-links"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+  <body>
+    <aside class="site-notice" aria-label="Rendelési értesítés">
+      <strong>Ünnepi nyitvatartás:</strong> Január 2-től a megszokott rendben várjuk Önöket. Sürgős esetben, vagy ha gyógyszerre van szüksége, kérjük, írjon nekünk e-mailben: <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
+    </aside>
+    <div id="top" class="band">
+      <header class="site-header wrap">
+        <a href="#top" class="brand">Bőrgyógyász<span>.at</span></a>
+        <nav class="main-nav" aria-label="Fő navigáció">
+        <a href="#magankendeles">Rendelőnk</a>
+        <a href="#arlista">Árlista</a>
+        <a href="#gyik">Kérdések</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+        </nav>
+        <a href="idopont.html" class="header-cta">Időpont</a>
+      </header>
+      <section class="hero wrap" id="hero">
+        <div class="hero-copy">
+          <h1>Dr. Krizsa Judit <span>bőrgyógyász</span></h1>
+          <p>Magán bőrgyógyászati rendelő Szeged belvárosának szívében. Magas szintű szakmai ellátás, korszerű módszerekkel, egyéni figyelemmel.</p>
+          <div class="actions">
+            <a href="idopont.html" class="button button-peach">Időpontfoglalás</a>
+            <a href="tel:+3662425054" class="button button-ghost">+36&nbsp;62&nbsp;425&nbsp;054</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg aria-hidden="true" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="286" stroke="#6fa3ad" stroke-width="12" pathLength="360" stroke-dasharray="0.4 2.6" stroke-dashoffset="0.2"></circle>
+            <circle cx="300" cy="300" r="282" stroke="#ffb8a1" stroke-width="22" pathLength="360" stroke-dasharray="0.8 29.2" stroke-dashoffset="0.4"></circle>
+          </svg>
+          <img src="portre.jpg" alt="Dr. Krizsa Judit portréja" width="668" height="668" fetchpriority="high" decoding="async">
+        </div>
+      </section>
     </div>
     <main>
-      <section class="hero" id="hero">
-        <div class="hero-left">
-          <span class="hero-tag">Szeged — Magánrendelés</span>
-          <h1>Dr. Krizsa Judit<br><em>Bőrgyógyász</em></h1>
-          <p class="hero-sub">
-            Magán bőrgyógyászati rendelő a belváros szívében. Magas szintű
-            szakmai ellátás, korszerű módszerekkel, egyéni figyelemmel.
-          </p>
-          <div class="hero-actions">
-            <a href="idopont.html" class="btn-primary"
-              >Időpontfoglalás</a
-            ><a href="#arlista" class="btn-outline">Árlista</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <img
-            src="banner.jpg"
-            alt="Dr. Krizsa Judit bőrgyógyász rendelő"
-            width="1500"
-            height="1500"
-            fetchpriority="high"
-            decoding="async"
-          >
+      <section class="hours" aria-label="Nyitvatartás">
+        <div class="wrap">
+          <h2>Mikor rendelünk?</h2>
+          <dl>
+          <div data-weekday="monday"><dt>Hétfő</dt><dd>10–14 óra</dd></div>
+          <div data-weekday="tuesday" class="closed"><dt>Kedd</dt><dd>zárva</dd></div>
+          <div data-weekday="wednesday"><dt>Szerda</dt><dd>10–14 óra</dd></div>
+          <div data-weekday="thursday"><dt>Csütörtök</dt><dd>10–14 óra</dd></div>
+          <div data-weekday="friday"><dt>Péntek</dt><dd>10–14 óra</dd></div>
+          <div data-weekday="saturday"><dt>Szombat</dt><dd>10–13 óra</dd></div>
+          <div data-weekday="sunday" class="closed"><dt>Vasárnap</dt><dd>zárva</dd></div>
+          </dl>
         </div>
       </section>
-      <section id="magankendeles">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-aside">
-              <div class="section-header">
-                <span class="section-tag">Bemutatkozás</span>
-                <h2 class="section-title">Rendelőnk<br><em>magáról</em></h2>
-              </div>
-              <div class="about-card">
-                <div class="about-card-title">Elérhetőségek</div>
-                <div class="info-row">
-                  <span class="info-label">Cím</span
-                  ><span class="info-value"
-                    >6721 Szeged, Szent István tér 13</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Telefon</span
-                  ><span class="info-value"
-                    ><a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Email</span
-                  ><span class="info-value"
-                    ><a href="mailto:info@borgyogyasz.at"
-                      >info@borgyogyasz.at</a
-                    ></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Megközelítés</span
-                  ><span class="info-value"
-                    >Tömegközlekedéssel és autóval is. Akadálymentes
-                    bejárat.</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Fizetés</span
-                  ><span class="info-value"
-                    >Készpénz és bankkártya (PayPass)</span
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="about-text">
-              <p>
-                Üdvözöljük Dr. Krizsa Judit magán bőrgyógyászati rendelőjében —
-                ahol a legkorszerűbb módszerek és a személyes figyelem
-                találkoznak.
-              </p>
-              <p>
-                Célunk, hogy a legmodernebb módszerekkel és eszközökkel,
-                valamint a legmagasabb szakmai színvonalon nyújtsuk a
-                bőrgyógyászati ellátást. Rendelőnk Szegeden, a belváros
-                szívében, a Szent István tér 13 alatt található, könnyen
-                megközelíthető tömegközlekedéssel és autóval is — a bejárat
-                akadálymentesített.
-              </p>
-              <p>
-                Az időpont-egyeztetés egyszerű: a páciensek a recepción,
-                telefonon vagy online bejelentkezés után kerülnek sorra, hogy
-                minél előbb és zökkenőmentesen kapják meg a szükséges ellátást.
-              </p>
-              <p>
-                Munkánk során mindig a páciens szükségletei és igényei állnak a
-                középpontban. Az orvosi vizsgálatok mellett, igény esetén
-                kozmetikai kezeléseket és tanácsadást is nyújtunk. Bízunk benne,
-                hogy kellemes élményben lesz része nálunk.
-              </p>
-              <a href="#kapcsolat" class="btn-outline">Kapcsolat</a>
-            </div>
-          </div>
+      <section id="magankendeles" class="split wrap">
+        <h2>Ahol a korszerű módszerek és a személyes figyelem találkoznak.</h2>
+        <div class="about-copy">
+          <p>Célunk, hogy a legmodernebb módszerekkel és eszközökkel, a legmagasabb szakmai színvonalon nyújtsuk a bőrgyógyászati ellátást. A vizsgálatokat Dr. Krizsa Judit bőrgyógyász szakorvos végzi személyesen.</p>
+          <p>Az időpont-egyeztetés egyszerű: a recepción, telefonon vagy online is bejelentkezhet, hogy minél előbb és zökkenőmentesen kapja meg a szükséges ellátást.</p>
+          <p>Munkánk során mindig a páciens szükségletei és igényei állnak a középpontban. Az orvosi vizsgálatok mellett igény esetén kozmetikai kezeléseket és tanácsadást is nyújtunk.</p>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section" hidden>
-        <div class="container reviews-container">
-          <div class="reviews-heading">
-            <span class="section-tag">Értékelések</span>
-            <h2 class="section-title">Pácienseink<br><em>véleménye</em></h2>
-            <p class="reviews-intro">
-              Pácienseink bizalma és elégedettsége számunkra a legnagyobb elismerés.
-            </p>
-          </div>
-          <div class="rating-summary" aria-label="Átlagos értékelés 4,8 csillag, 65 Google-értékelés">
-            <strong class="rating-score">4,8</strong>
-            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">65 Google-értékelés alapján</span>
-          </div>
-          <p class="reviews-note">
-            Az alábbiakban néhány véleményt emeltünk ki. Minden visszajelzést, a kritikát is, fontosnak tartunk. Az összes értékelést itt olvashatja: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
-          </p>
-        </div>
-        <div class="reviews-marquee" aria-label="Páciensvélemények">
-          <div class="reviews-track" id="reviews-track"></div>
-        </div>
-        <div class="container">
-          <p class="reviews-source">A véleményeket a Google-ról vettük át, szerzőjüket nem ellenőrizzük. Egyes véleményeket rövidítve közlünk.</p>
-        </div>
-      </section>
-      <section id="arlista">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Szolgáltatások</span>
-            <h2 class="section-title">Árlista &amp;<br><em>kezelések</em></h2>
-          </div>
-          <p class="price-notice"><strong>Árváltozás:</strong> 2027. január 1-jétől új áraink érvényesek.</p>
-          <div class="price-table-wrap">
-            <div class="pt-group">
-              <div class="pt-group-header">Alapellátás</div>
-              <div class="pt-row">
-                <span class="pt-name">Konzultáció <span class="pt-note">(két probléma vizsgálata, tanácsadás, receptírás)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Anyajegyvizsgálat <span class="pt-note">(szűrés, dermatoszkópos elemzés, tanácsadás)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Telemedicina</span><span class="pt-price">33 000 Ft</span>
-              </div>
+      <section id="arlista" class="prices">
+        <div class="wrap">
+          <div class="prices-head">
+            <div class="prices-title">
+              <h2>Árlista 2027</h2>
+              <p>Új áraink 2027. január 1-jétől érvényesek.</p>
             </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Beavatkozások <span class="pt-group-note">(darabárak, a konzultációs díjon felül; * elektrokauterrel végezzük)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermális cysta, 1 cm alatt*</span><span class="pt-price">4 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermális cysta, 1 cm felett*</span><span class="pt-price">6 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epilálás</span><span class="pt-price">6 000 Ft / szál</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Fibróma*</span><span class="pt-price">1 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Injekció beadása</span><span class="pt-price">8 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Lidocain érzéstelenítés</span><span class="pt-price">ingyenes</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Napfény okozta bőrelváltozás* <span class="pt-note">(solaris keratosis)</span></span><span class="pt-price">4 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Pókszerű értágulat* <span class="pt-note">(naevus araneus)</span></span><span class="pt-price">6 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Szemhéj xanthelasma*</span><span class="pt-price">6 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Vírusos szemölcs*</span><span class="pt-price">4 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Vírusos szemölcs fejen, kézfejen, talpon, nemi szerven*</span><span class="pt-price">6 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Zárt és nyitott mitesszer* <span class="pt-note">(WHC/BHC)</span></span><span class="pt-price">4 000 Ft / db</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">További szolgáltatások</div>
-              <div class="pt-row">
-                <span class="pt-name">Ambuláns lap kiadása angol nyelven</span><span class="pt-price">ingyenes</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Szakorvos általi visszarendelés</span><span class="pt-price">ingyenes</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Recept megújítása <span class="pt-note">(3 hónapon belül, vizsgálat nélkül)</span></span><span class="pt-price">5 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Gardasil 9 (HPV) védőoltás beadása <span class="pt-note">(első alkalommal a konzultációs díjjal együtt, a 2. és 3. oltásnál csak a beadás díja; a további időpontokat a rendelő adja meg; az oltóanyag árát nem tartalmazza)</span></span><span class="pt-price">8 000 Ft / alkalom</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Sebészet</div>
-              <div class="pt-row">
-                <span class="pt-name">Sebészeti konzultáció <span class="pt-note">(műtét előtt szükséges, a műtét árát nem tartalmazza)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Képlet műtéti eltávolítása <span class="pt-note">(kimetszés, kötéscsere, varratszedés, szövettan)</span></span><span class="pt-price">95 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Képlet műtéti eltávolítása fejen vagy intim területen</span><span class="pt-price">115 000 Ft / db</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Szövettan kiegészítő vizsgálat <span class="pt-note">(szükségességéről a szövettanász véleménye dönt)</span></span><span class="pt-price">egyéni ajánlat</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Esztétikai kezelések</div>
-              <div class="pt-row">
-                <span class="pt-name">Biolifting <span class="pt-note">(bőrfeszesítő arckezelés)</span></span><span class="pt-price">75 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Mélytisztító arckezelés <span class="pt-note">(vákuumos kezelés zsíros, pattanásos bőrre)</span></span><span class="pt-price">68 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oxigénes arcfiatalítás – alap <span class="pt-note">(hialuronsavval)</span></span><span class="pt-price">72 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oxigénes arcfiatalítás – intenzív <span class="pt-note">(hialuronsavval és boosterrel – extra hatóanyag-koncentrátum)</span></span><span class="pt-price">85 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Lézeres kezelések <span class="pt-group-note">(induló árak, 1 alkalomra; a pontos ár az impulzusszámtól függ, személyes konzultáció alapján)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Kis terület</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Teljes arc</span><span class="pt-price">100 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group pt-group-last">
-              <div class="pt-group-header">Lézeres szőrtelenítés <span class="pt-group-note">(induló árak, 1 alkalomra; a pontos ár az impulzusszámtól függ, személyes konzultáció alapján)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Bajusz</span><span class="pt-price">50 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Áll</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Hónalj</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Bikinivonal</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Térd</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Nagyobb testfelület <span class="pt-note">(lábszár, comb; személyes konzultáció alapján)</span></span><span class="pt-price">egyéni ajánlat</span>
-              </div>
-            </div>
-             <div class="pt-disclaimer">
-              Érvényes 2027. január 1-jétől visszavonásig. Szolgáltatásainkat kizárólag természetes személyek részére
-              nyújtjuk. Jogi személyek, például egészségpénztárak vagy
-              vállalkozások részére nem áll módunkban számlát kiállítani.
+            <div class="price-search" data-needs-js hidden>
+              <label for="kereso">Keresés a kezelések között</label>
+              <input id="kereso" type="search" placeholder="pl. szemölcs">
             </div>
           </div>
-          <div class="prices-actions">
-            <a href="arlista.pdf" class="btn-outline"
-              >Teljes árlista (PDF)</a
-            ><a href="idopont.html" class="btn-primary"
-              >Időpontfoglalás</a
-            >
+          <div class="prices-body">
+            <div class="cats" role="group" aria-label="Kezeléscsoportok" data-needs-js hidden>
+              <button type="button" aria-pressed="true">Alapellátás</button>
+              <button type="button" aria-pressed="false">Beavatkozások</button>
+              <button type="button" aria-pressed="false">Sebészet</button>
+              <button type="button" aria-pressed="false">Esztétikai kezelések</button>
+              <button type="button" aria-pressed="false">Lézeres kezelések</button>
+              <button type="button" aria-pressed="false">Lézeres szőrtelenítés</button>
+              <button type="button" aria-pressed="false">További szolgáltatások</button>
+            </div>
+            <div class="price-panel" aria-live="polite">
+              <h3 class="found-heading" data-label="Találatok" hidden></h3>
+            <div class="price-group">
+              <h3>Alapellátás</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Konzultáció<span class="price-sub"><span class="price-extra" hidden>Alapellátás · </span>két probléma vizsgálata, tanácsadás, receptírás</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Anyajegyvizsgálat<span class="price-sub"><span class="price-extra" hidden>Alapellátás · </span>szűrés, dermatoszkópos elemzés, tanácsadás</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Telemedicina<span class="price-sub price-extra" hidden>Alapellátás</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Beavatkozások</h3>
+              <p class="group-note">Darabárak, a konzultációs díjon felül; * elektrokauterrel végezzük</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Epidermális cysta, 1 cm alatt*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">4 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epidermális cysta, 1 cm felett*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">6 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epilálás<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">6 000 Ft<span> / szál</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Fibróma*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">1 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Injekció beadása<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">8 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Lidocain érzéstelenítés<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">ingyenes</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Napfény okozta bőrelváltozás*<span class="price-sub"><span class="price-extra" hidden>Beavatkozások, a konzultációs díjon felül · </span>solaris keratosis</span></div>
+                  <div class="price-value">4 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Pókszerű értágulat*<span class="price-sub"><span class="price-extra" hidden>Beavatkozások, a konzultációs díjon felül · </span>naevus araneus</span></div>
+                  <div class="price-value">6 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Szemhéj xanthelasma*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">6 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Vírusos szemölcs*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">4 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Vírusos szemölcs fejen, kézfejen, talpon, nemi szerven*<span class="price-sub price-extra" hidden>Beavatkozások, a konzultációs díjon felül</span></div>
+                  <div class="price-value">6 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Zárt és nyitott mitesszer*<span class="price-sub"><span class="price-extra" hidden>Beavatkozások, a konzultációs díjon felül · </span>WHC/BHC</span></div>
+                  <div class="price-value">4 000 Ft<span> / db</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Sebészet</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Sebészeti konzultáció<span class="price-sub"><span class="price-extra" hidden>Sebészet · </span>műtét előtt szükséges, a műtét árát nem tartalmazza</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Képlet műtéti eltávolítása<span class="price-sub"><span class="price-extra" hidden>Sebészet · </span>kimetszés, kötéscsere, varratszedés, szövettan</span></div>
+                  <div class="price-value">95 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Képlet műtéti eltávolítása fejen vagy intim területen<span class="price-sub price-extra" hidden>Sebészet</span></div>
+                  <div class="price-value">115 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Szövettan kiegészítő vizsgálat<span class="price-sub"><span class="price-extra" hidden>Sebészet · </span>szükségességéről a szövettanász véleménye dönt</span></div>
+                  <div class="price-value">egyéni ajánlat</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Esztétikai kezelések</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Biolifting<span class="price-sub"><span class="price-extra" hidden>Esztétikai kezelések · </span>bőrfeszesítő arckezelés</span></div>
+                  <div class="price-value">75 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Mélytisztító arckezelés<span class="price-sub"><span class="price-extra" hidden>Esztétikai kezelések · </span>vákuumos kezelés zsíros, pattanásos bőrre</span></div>
+                  <div class="price-value">68 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oxigénes arcfiatalítás – alap<span class="price-sub"><span class="price-extra" hidden>Esztétikai kezelések · </span>hialuronsavval</span></div>
+                  <div class="price-value">72 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oxigénes arcfiatalítás – intenzív<span class="price-sub"><span class="price-extra" hidden>Esztétikai kezelések · </span>hialuronsavval és boosterrel – extra hatóanyag-koncentrátum</span></div>
+                  <div class="price-value">85 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Lézeres kezelések</h3>
+              <p class="group-note">Induló árak, 1 alkalomra; a pontos ár az impulzusszámtól függ, személyes konzultáció alapján</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Kis terület<span class="price-sub price-extra" hidden>Lézeres kezelések, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Teljes arc<span class="price-sub price-extra" hidden>Lézeres kezelések, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">100 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Lézeres szőrtelenítés</h3>
+              <p class="group-note">Induló árak, 1 alkalomra; a pontos ár az impulzusszámtól függ, személyes konzultáció alapján</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Bajusz<span class="price-sub price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">50 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Áll<span class="price-sub price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Hónalj<span class="price-sub price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Bikinivonal<span class="price-sub price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Térd<span class="price-sub price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Nagyobb testfelület<span class="price-sub"><span class="price-extra" hidden>Lézeres szőrtelenítés, induló ár 1 alkalomra · </span>lábszár, comb; személyes konzultáció alapján</span></div>
+                  <div class="price-value">egyéni ajánlat</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>További szolgáltatások</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Ambuláns lap kiadása angol nyelven<span class="price-sub price-extra" hidden>További szolgáltatások</span></div>
+                  <div class="price-value">ingyenes</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Szakorvos általi visszarendelés<span class="price-sub price-extra" hidden>További szolgáltatások</span></div>
+                  <div class="price-value">ingyenes</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Recept megújítása<span class="price-sub"><span class="price-extra" hidden>További szolgáltatások · </span>3 hónapon belül, vizsgálat nélkül</span></div>
+                  <div class="price-value">5 000 Ft<span> / db</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Gardasil 9 (HPV) védőoltás beadása<span class="price-sub"><span class="price-extra" hidden>További szolgáltatások · </span>első alkalommal a konzultációs díjjal együtt, a 2. és 3. oltásnál csak a beadás díja; a további időpontokat a rendelő adja meg; az oltóanyag árát nem tartalmazza</span></div>
+                  <div class="price-value">8 000 Ft<span> / alkalom</span></div>
+                </div>
+              </div>
+            </div>
+              <p class="price-empty" hidden>Nincs ilyen nevű kezelés az árlistában. Hívjon minket: <a href="tel:+3662425054">+36 62 425 054</a></p>
+            </div>
+          </div>
+          <div class="prices-foot">
+            <p>Az árak visszavonásig érvényesek. Szolgáltatásainkat kizárólag természetes személyek részére nyújtjuk. Jogi személyek, például egészségpénztárak vagy vállalkozások részére nem áll módunkban számlát kiállítani.</p>
+            <a href="arlista.pdf" class="button button-line">Teljes árlista (PDF)</a>
           </div>
         </div>
       </section>
-      <section id="gyik">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Tudnivalók</span>
-            <h2 class="section-title">
-              Gyakran <em>ismételt</em><br>kérdések
-            </h2>
-          </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3 class="faq-q">Tudok bankkártyával fizetni?</h3>
-              <p class="faq-a">
-                Igen, rendelőnkben bankkártyával is fizethet — PayPass-szal
-                (érintéses fizetéssel) is.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Szükséges előzetesen időpontot foglalni?</h3>
-              <p class="faq-a">
-                Igen, időpontfoglalás előzetesen szükséges. Foglalható online,
-                telefonon vagy a recepción.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Ki végzi a vizsgálatokat?</h3>
-              <p class="faq-a">
-                A vizsgálatokat Dr. Krizsa Judit bőrgyógyász szakorvos végzi
-                személyesen.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Kiállítanak számlát vállalkozásra?</h3>
-              <p class="faq-a">
-                Számlát kizárólag magánszemély részére tudunk kiállítani.
-                Vállalkozásra vagy EP-számra sajnos nem áll módunkban számlát
-                adni.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Hogyan közelíthető meg a rendelő?</h3>
-              <p class="faq-a">
-                Szeged belvárosában, a Szent István tér 13 alatt. Könnyen
-                elérhető tömegközlekedéssel és autóval egyaránt. A bejárat
-                akadálymentesített.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Hol találom a hirdetményeket?</h3>
-              <p class="faq-a">
-                Az adatvédelmi tájékoztató a
-                <a href="GDPR.html">GDPR oldalon</a>
-                olvasható.
-              </p>
-            </article>
-          </div>
+      <section id="gyik" class="split wrap">
+        <h2>Gyakran ismételt kérdések</h2>
+        <div class="faq">
+          <details open>
+            <summary>Szükséges előzetesen időpontot foglalni?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Igen, időpontfoglalás előzetesen szükséges. Foglalható online, telefonon vagy a recepción.</p>
+          </details>
+          <details>
+            <summary>Tudok bankkártyával fizetni?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Igen, rendelőnkben bankkártyával is fizethet, érintéses fizetéssel is.</p>
+          </details>
+          <details>
+            <summary>Ki végzi a vizsgálatokat?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>A vizsgálatokat Dr. Krizsa Judit bőrgyógyász szakorvos végzi személyesen.</p>
+          </details>
+          <details>
+            <summary>Kiállítanak számlát vállalkozásra?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Számlát kizárólag magánszemély részére tudunk kiállítani. Vállalkozásra vagy EP-számra sajnos nem áll módunkban számlát adni.</p>
+          </details>
+          <details>
+            <summary>Hogyan közelíthető meg a rendelő?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Szeged belvárosában, a Szent István tér 13 alatt. Könnyen elérhető tömegközlekedéssel és autóval egyaránt. A bejárat akadálymentesített.</p>
+          </details>
+          <details>
+            <summary>Hol találom a hirdetményeket?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Az adatvédelmi tájékoztató a <a href="GDPR.html">GDPR oldalon</a> olvasható.</p>
+          </details>
         </div>
       </section>
-      <section id="kapcsolat">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Elérhetőség</span>
-            <h2 class="section-title">
-              Vegye fel <em>velünk</em><br>a kapcsolatot
-            </h2>
+      <section id="kapcsolat" class="contact">
+        <div class="wrap">
+          <div class="contact-cta">
+            <h2>Foglalja le vizsgálata időpontját.</h2>
+            <a href="idopont.html" class="button button-teal">Időpontfoglalás</a>
           </div>
-          <div class="contact-grid">
-            <div>
-              <div class="contact-info-block">
-                <div class="contact-label">Cím</div>
-                <div class="contact-value">
-                  6721 Szeged, Szent István tér 13
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Telefon</div>
-                <div class="contact-value">
-                  <a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Email</div>
-                <div class="contact-value">
-                  <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Nyitvatartás</div>
-                <div class="contact-value">
-                  <table class="hours-table">
-                    <tbody>
-                      <tr data-weekday="monday">
-                        <th scope="row">Hétfő</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="tuesday">
-                        <th scope="row">Kedd</th>
-                        <td>zárva</td>
-                      </tr>
-                      <tr data-weekday="wednesday">
-                        <th scope="row">Szerda</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="thursday">
-                        <th scope="row">Csütörtök</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="friday">
-                        <th scope="row">Péntek</th>
-                        <td>10:00 – 14:00</td>
-                      </tr>
-                      <tr data-weekday="saturday">
-                        <th scope="row">Szombat</th>
-                        <td>10:00 – 13:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="sunday">
-                        <th scope="row">Vasárnap</th>
-                        <td>zárva</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div class="hours-note">
-                    A nyitvatartás változhat. Előzetes időpontfoglalás
-                    szükséges.
-                  </div>
-                </div>
-              </div>
+          <address>
+            <a href="tel:+3662425054" class="phone">+36 62 425 054</a>
+            <a href="mailto:info@borgyogyasz.at" class="mail">info@borgyogyasz.at</a>
+            <div class="where"><strong>6721 Szeged, Szent István tér 13.</strong><br>Tömegközlekedéssel és autóval is elérhető, a bejárat akadálymentes. Fizetés készpénzzel vagy bankkártyával.</div>
+            <div class="maps">
+              <a href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13" target="_blank" rel="noopener noreferrer">Apple Maps</a>
             </div>
-            <div>
-              <div class="contact-map-placeholder">
-                <img
-                  src="rendelo.jpg"
-                  alt="Rendelő"
-                  width="1448"
-                  height="1086"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="map-address">Szeged, Szent István tér 13</div>
-                <div>
-                  <a
-                      href="idopont.html"
-                    class="btn-primary"
-                    >Időpontfoglalás</a
-                  >
-                  <div class="social-links contact-actions">
-                    <a
-                      href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >📍 Google Maps</a
-                    ><a
-                      href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >🗺 Apple Maps</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </address>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="footer-logo" href="#hero">Bőrgyógyász<span>.at</span></a>
-          <p>Magán bőrgyógyászati rendelő Szeged belvárosában, személyes figyelemmel és korszerű ellátással.</p>
-          <span class="footer-location">6721 Szeged · Szent István tér 13</span>
-        </div>
-        <div class="footer-column">
-          <h2>Ugrás</h2>
-          <ul>
-            <li><a href="#magankendeles">Rendelőnk</a></li>
-            <li hidden><a href="#velemenyek">Vélemények</a></li>
-            <li><a href="#arlista">Árlista</a></li>
-            <li><a href="#gyik">Gyakori kérdések</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h2>Elérhetőség</h2>
-          <ul>
-            <li><a href="#kapcsolat">Kapcsolat</a></li>
-            <li><a href="tel:+3662425054">+36 62 425 054</a></li>
-            <li><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></li>
-          </ul>
-        </div>
-        <div class="footer-appointment">
-          <span class="footer-eyebrow">Első lépés</span>
-          <h2>Foglalja le vizsgálata időpontját.</h2>
-          <a class="footer-cta" href="idopont.html">Időpontfoglalás <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</p>
+      <div class="wrap">
+        <span>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</span>
+        <nav aria-label="Nyelvválasztó">
+          <a href="index.html" lang="hu" aria-label="Magyar" aria-current="page">HU</a>
+          <a href="en/index.html" lang="en" aria-label="English">EN</a>
+          <a href="sr/index.html" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a href="ro/index.html" lang="ro" aria-label="Română">RO</a>
+        </nav>
         <a href="GDPR.html">Adatvédelmi tájékoztató</a>
       </div>
     </footer>

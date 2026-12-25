@@ -86,519 +86,334 @@
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="../favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <meta name="theme-color" content="#2c3e4a">
+    <meta name="theme-color" content="#0f5463">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="../styles.css">
-    <script src="../theme.js" defer></script>
-    <script src="../reviews.js" defer></script>
     <script src="../nav.js" defer></script>
   </head>
-  <body data-reviews-locale="en">
-    <div id="topbar">
-      <aside
-        class="site-notice"
-        aria-label="Clinic notice"
-        style="padding: 0.75rem 1rem; background: #f2b5ab; color: #2c3e4a; font-size: 0.95rem; line-height: 1.5; text-align: center;"
-      >
-        <strong>Holiday opening hours:</strong> From January 2 we are open as usual. For urgent matters, or if you need medication, please email us: <a href="mailto:info@borgyogyasz.at" style="color: inherit; text-decoration: underline; white-space: nowrap;">info@borgyogyasz.at</a>
-      </aside>
-      <nav aria-label="Main navigation">
-        <a href="#hero" class="nav-brand">Bőrgyógyász<span>.at</span></a>
-        <ul class="nav-links" id="nav-links">
-           <li><a href="#magankendeles">Our Clinic</a></li>
-           <li hidden><a href="#velemenyek">Reviews</a></li>
-           <li><a href="#arlista">Price List</a></li>
-          <li><a href="#gyik">FAQ</a></li>
-          <li><a href="#kapcsolat">Contact</a></li>
-          <li><a href="idopont.html" class="nav-cta">Appointment</a></li>
-          <li class="language-links">
-            <a href="../index.html" lang="hu">HU</a>
-            <a href="index.html" lang="en" aria-current="page">EN</a>
-            <a href="../sr/index.html" lang="sr">SR</a>
-            <a href="../ro/index.html" lang="ro">RO</a>
-          </li>
-        </ul>
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-label="Menu"
-          aria-controls="nav-links"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
+  <body>
+    <aside class="site-notice" aria-label="Clinic notice">
+      <strong>Holiday opening hours:</strong> From January 2 we are open as usual. For urgent matters, or if you need medication, please email us: <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
+    </aside>
+    <div id="top" class="band">
+      <header class="site-header wrap">
+        <a href="#top" class="brand">Bőrgyógyász<span>.at</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+        <a href="#magankendeles">Our clinic</a>
+        <a href="#arlista">Prices</a>
+        <a href="#gyik">Questions</a>
+        <a href="#kapcsolat">Contact</a>
+        </nav>
+        <a href="idopont.html" class="header-cta">Book</a>
+      </header>
+      <section class="hero wrap" id="hero">
+        <div class="hero-copy">
+          <h1>Dr. Judit Krizsa <span>dermatologist</span></h1>
+          <p>Private dermatology clinic in the heart of Szeged city centre. Expert care with modern methods and individual attention.</p>
+          <div class="actions">
+            <a href="idopont.html" class="button button-peach">Book an appointment</a>
+            <a href="tel:+3662425054" class="button button-ghost">+36&nbsp;62&nbsp;425&nbsp;054</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg aria-hidden="true" viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="286" stroke="#6fa3ad" stroke-width="12" pathLength="360" stroke-dasharray="0.4 2.6" stroke-dashoffset="0.2"></circle>
+            <circle cx="300" cy="300" r="282" stroke="#ffb8a1" stroke-width="22" pathLength="360" stroke-dasharray="0.8 29.2" stroke-dashoffset="0.4"></circle>
+          </svg>
+          <img src="../portre.jpg" alt="Portrait of Dr. Judit Krizsa" width="668" height="668" fetchpriority="high" decoding="async">
+        </div>
+      </section>
     </div>
     <main>
-      <section class="hero" id="hero">
-        <div class="hero-left">
-          <span class="hero-tag">Szeged - Private Practice</span>
-          <h1>Dr. Judit Krizsa<br><em>Dermatologist</em></h1>
-          <p class="hero-sub">
-            Private dermatology clinic in the heart of the city centre. Expert
-            care with modern methods and personal attention.
-          </p>
-          <div class="hero-actions">
-            <a href="idopont.html" class="btn-primary">Book an Appointment</a
-            ><a href="#arlista" class="btn-outline">Price List</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <img
-            src="../banner.jpg"
-            alt="Dr. Judit Krizsa's dermatology clinic"
-            width="1500"
-            height="1500"
-            fetchpriority="high"
-            decoding="async"
-          >
+      <section class="hours" aria-label="Opening hours">
+        <div class="wrap">
+          <h2>When are we open?</h2>
+          <dl>
+          <div data-weekday="monday"><dt>Monday</dt><dd>10–14</dd></div>
+          <div data-weekday="tuesday" class="closed"><dt>Tuesday</dt><dd>closed</dd></div>
+          <div data-weekday="wednesday"><dt>Wednesday</dt><dd>10–14</dd></div>
+          <div data-weekday="thursday"><dt>Thursday</dt><dd>10–14</dd></div>
+          <div data-weekday="friday"><dt>Friday</dt><dd>10–14</dd></div>
+          <div data-weekday="saturday"><dt>Saturday</dt><dd>10–13</dd></div>
+          <div data-weekday="sunday" class="closed"><dt>Sunday</dt><dd>closed</dd></div>
+          </dl>
         </div>
       </section>
-      <section id="magankendeles">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-aside">
-              <div class="section-header">
-                <span class="section-tag">Introduction</span>
-                <h2 class="section-title">About<br><em>our clinic</em></h2>
-              </div>
-              <div class="about-card">
-                <div class="about-card-title">Contact Details</div>
-                <div class="info-row">
-                  <span class="info-label">Address</span
-                  ><span class="info-value"
-                    >6721 Szeged, Szent István tér 13</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Telephone</span
-                  ><span class="info-value"
-                    ><a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Email</span
-                  ><span class="info-value"
-                    ><a href="mailto:info@borgyogyasz.at"
-                      >info@borgyogyasz.at</a
-                    ></span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Access</span
-                  ><span class="info-value"
-                    >Accessible by public transport and by car. Accessible
-                    entrance.</span
-                  >
-                </div>
-                <div class="info-row">
-                  <span class="info-label">Payment</span
-                  ><span class="info-value"
-                    >Cash and bank card (PayPass)</span
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="about-text">
-              <p>
-                Welcome to Dr. Judit Krizsa's private dermatology clinic - where
-                the latest methods meet personal attention.
-              </p>
-              <p>
-                Our aim is to provide dermatological care to the highest
-                professional standard, using the most modern methods and tools.
-                Our clinic is located at Szent István tér 13 in the heart of
-                Szeged city centre and is easily accessible by public transport
-                and by car - with an accessible entrance.
-              </p>
-              <p>
-                Arranging an appointment is simple: patients are seen at the
-                reception desk, by telephone, or after booking online, so they
-                can receive the care they need as soon and as smoothly as
-                possible.
-              </p>
-              <p>
-                Our work always centres on our patients' needs and expectations.
-                In addition to medical examinations, we also provide cosmetic
-                treatments and advice when requested. We hope you will have a
-                pleasant experience with us.
-              </p>
-              <a href="#kapcsolat" class="btn-outline">Contact</a>
-            </div>
-          </div>
+      <section id="magankendeles" class="split wrap">
+        <h2>Where modern methods meet personal attention.</h2>
+        <div class="about-copy">
+          <p>Our aim is to provide dermatological care to the highest professional standard, using the most up-to-date methods and equipment. All examinations are carried out personally by Dr. Judit Krizsa, specialist dermatologist.</p>
+          <p>Booking is simple: you can register at reception, by phone or online, so that you receive the care you need quickly and smoothly.</p>
+          <p>The patient’s needs are always at the centre of our work. Alongside medical examinations, we also offer cosmetic treatments and advice on request.</p>
         </div>
       </section>
-      <section id="velemenyek" class="reviews-section" hidden>
-        <div class="container reviews-container">
-          <div class="reviews-heading">
-            <span class="section-tag">Reviews</span>
-            <h2 class="section-title">Our patients'<br><em>feedback</em></h2>
-            <p class="reviews-intro">
-              The trust and satisfaction of our patients are our greatest recognition.
-            </p>
-          </div>
-          <div class="rating-summary" aria-label="Average rating 4.8 stars, based on 65 Google reviews">
-            <strong class="rating-score">4.8</strong>
-            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <span class="rating-count">Based on 65 Google reviews</span>
-          </div>
-          <p class="reviews-note">
-            Below are a few selected reviews. We value all feedback, including criticism. You can read all reviews here: <a href="https://maps.google.com/?cid=5029310528618592590" target="_blank" rel="noopener">Google →</a>
-          </p>
-        </div>
-        <div class="reviews-marquee" aria-label="Patient reviews">
-          <div class="reviews-track" id="reviews-track"></div>
-        </div>
-        <div class="container">
-          <p class="reviews-source">The reviews are taken from Google; we do not verify their authors. Some reviews are shortened and translated.</p>
-        </div>
-      </section>
-      <section id="arlista">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Services</span>
-            <h2 class="section-title">Price List &amp;<br><em>Treatments</em></h2>
-          </div>
-          <p class="price-notice"><strong>Price change:</strong> Our new prices apply from January 1, 2027.</p>
-          <div class="price-table-wrap">
-            <div class="pt-group">
-              <div class="pt-group-header">Basic Care</div>
-              <div class="pt-row">
-                <span class="pt-name">Consultation <span class="pt-note">(assessment of two concerns, advice, prescription)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Mole examination <span class="pt-note">(screening, dermatoscopic analysis, advice)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Telemedicine</span><span class="pt-price">33 000 Ft</span>
-              </div>
+      <section id="arlista" class="prices">
+        <div class="wrap">
+          <div class="prices-head">
+            <div class="prices-title">
+              <h2>Price list 2027</h2>
+              <p>Our new prices apply from January 1, 2027.</p>
             </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Procedures <span class="pt-group-note">(prices per item, in addition to the consultation fee; * performed by electrocautery)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermal cyst, under 1 cm*</span><span class="pt-price">4 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epidermal cyst, over 1 cm*</span><span class="pt-price">6 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Epilation</span><span class="pt-price">6 000 Ft / hair</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Fibroma*</span><span class="pt-price">1 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Injection administration</span><span class="pt-price">8 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Lidocaine anaesthesia</span><span class="pt-price">free of charge</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Sun-induced skin lesion* <span class="pt-note">(solar keratosis)</span></span><span class="pt-price">4 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Spider-like vascular lesion* <span class="pt-note">(naevus araneus)</span></span><span class="pt-price">6 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Eyelid xanthelasma*</span><span class="pt-price">6 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Viral wart*</span><span class="pt-price">4 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Viral wart on the head, back of the hand, sole or genitals*</span><span class="pt-price">6 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Closed and open comedones (whiteheads and blackheads)* <span class="pt-note">(WHC/BHC)</span></span><span class="pt-price">4 000 Ft / item</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Additional Services</div>
-              <div class="pt-row">
-                <span class="pt-name">Medical report issued in English</span><span class="pt-price">free of charge</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Follow-up visit requested by the specialist</span><span class="pt-price">free of charge</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Prescription renewal <span class="pt-note">(within 3 months, without an examination)</span></span><span class="pt-price">5 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Gardasil 9 (HPV) vaccine administration <span class="pt-note">(charged together with the consultation fee on the first occasion; only the administration fee applies to the 2nd and 3rd doses; the clinic will provide the dates of further doses; the price of the vaccine is not included)</span></span><span class="pt-price">8 000 Ft / dose</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Surgery</div>
-              <div class="pt-row">
-                <span class="pt-name">Surgical consultation <span class="pt-note">(required before surgery; the price of the surgery is not included)</span></span><span class="pt-price">33 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Surgical removal of a lesion <span class="pt-note">(excision, dressing change, suture removal, histology)</span></span><span class="pt-price">95 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Surgical removal of a lesion on the head or intimate area</span><span class="pt-price">115 000 Ft / item</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Supplementary histological examination <span class="pt-note">(the need for it is determined by the histopathologist’s opinion)</span></span><span class="pt-price">individual quote</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Aesthetic Treatments</div>
-              <div class="pt-row">
-                <span class="pt-name">Biolifting <span class="pt-note">(skin-tightening facial treatment)</span></span><span class="pt-price">75 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Deep cleansing facial <span class="pt-note">(vacuum treatment for oily, acne-prone skin)</span></span><span class="pt-price">68 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oxygen facial rejuvenation – basic <span class="pt-note">(with hyaluronic acid)</span></span><span class="pt-price">72 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Oxygen facial rejuvenation – intensive <span class="pt-note">(with hyaluronic acid and booster – extra active ingredient concentrate)</span></span><span class="pt-price">85 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group">
-              <div class="pt-group-header">Laser Treatments <span class="pt-group-note">(starting prices for 1 session; the exact price depends on the number of pulses, based on a personal consultation)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Small area</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Full face</span><span class="pt-price">100 000 Ft</span>
-              </div>
-            </div>
-            <div class="pt-group pt-group-last">
-              <div class="pt-group-header">Laser Hair Removal <span class="pt-group-note">(starting prices for 1 session; the exact price depends on the number of pulses, based on a personal consultation)</span></div>
-              <div class="pt-row">
-                <span class="pt-name">Upper lip</span><span class="pt-price">50 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Chin</span><span class="pt-price">65 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Underarms</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Bikini line</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Knees</span><span class="pt-price">70 000 Ft</span>
-              </div>
-              <div class="pt-row">
-                <span class="pt-name">Larger body area <span class="pt-note">(lower legs, thighs; based on a personal consultation)</span></span><span class="pt-price">individual quote</span>
-              </div>
-            </div>
-             <div class="pt-disclaimer">
-              Valid from January 1, 2027 until further notice. Our services are provided exclusively to natural persons. We
-              cannot issue invoices to legal entities, such as health funds or
-              businesses.
+            <div class="price-search" data-needs-js hidden>
+              <label for="kereso">Search treatments</label>
+              <input id="kereso" type="search" placeholder="e.g. wart">
             </div>
           </div>
-          <div class="prices-actions">
-            <a href="../arlista.pdf" class="btn-outline">Full Price List (PDF)</a
-            ><a href="idopont.html" class="btn-primary"
-              >Book an Appointment</a
-            >
+          <div class="prices-body">
+            <div class="cats" role="group" aria-label="Treatment categories" data-needs-js hidden>
+              <button type="button" aria-pressed="true">Basic Care</button>
+              <button type="button" aria-pressed="false">Procedures</button>
+              <button type="button" aria-pressed="false">Surgery</button>
+              <button type="button" aria-pressed="false">Aesthetic Treatments</button>
+              <button type="button" aria-pressed="false">Laser Treatments</button>
+              <button type="button" aria-pressed="false">Laser Hair Removal</button>
+              <button type="button" aria-pressed="false">Additional Services</button>
+            </div>
+            <div class="price-panel" aria-live="polite">
+              <h3 class="found-heading" data-label="Results" hidden></h3>
+            <div class="price-group">
+              <h3>Basic Care</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Consultation<span class="price-sub"><span class="price-extra" hidden>Basic Care · </span>assessment of two concerns, advice, prescription</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Mole examination<span class="price-sub"><span class="price-extra" hidden>Basic Care · </span>screening, dermatoscopic analysis, advice</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Telemedicine<span class="price-sub price-extra" hidden>Basic Care</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Procedures</h3>
+              <p class="group-note">Prices per item, in addition to the consultation fee; * performed by electrocautery</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Epidermal cyst, under 1 cm*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">4 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epidermal cyst, over 1 cm*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">6 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Epilation<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">6 000 Ft<span> / hair</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Fibroma*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">1 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Injection administration<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">8 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Lidocaine anaesthesia<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">free of charge</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Sun-induced skin lesion*<span class="price-sub"><span class="price-extra" hidden>Procedures, in addition to the consultation fee · </span>solar keratosis</span></div>
+                  <div class="price-value">4 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Spider-like vascular lesion*<span class="price-sub"><span class="price-extra" hidden>Procedures, in addition to the consultation fee · </span>naevus araneus</span></div>
+                  <div class="price-value">6 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Eyelid xanthelasma*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">6 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Viral wart*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">4 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Viral wart on the head, back of the hand, sole or genitals*<span class="price-sub price-extra" hidden>Procedures, in addition to the consultation fee</span></div>
+                  <div class="price-value">6 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Closed and open comedones (whiteheads and blackheads)*<span class="price-sub"><span class="price-extra" hidden>Procedures, in addition to the consultation fee · </span>WHC/BHC</span></div>
+                  <div class="price-value">4 000 Ft<span> / item</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Surgery</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Surgical consultation<span class="price-sub"><span class="price-extra" hidden>Surgery · </span>required before surgery; the price of the surgery is not included</span></div>
+                  <div class="price-value">33 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Surgical removal of a lesion<span class="price-sub"><span class="price-extra" hidden>Surgery · </span>excision, dressing change, suture removal, histology</span></div>
+                  <div class="price-value">95 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Surgical removal of a lesion on the head or intimate area<span class="price-sub price-extra" hidden>Surgery</span></div>
+                  <div class="price-value">115 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Supplementary histological examination<span class="price-sub"><span class="price-extra" hidden>Surgery · </span>the need for it is determined by the histopathologist’s opinion</span></div>
+                  <div class="price-value">individual quote</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Aesthetic Treatments</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Biolifting<span class="price-sub"><span class="price-extra" hidden>Aesthetic Treatments · </span>skin-tightening facial treatment</span></div>
+                  <div class="price-value">75 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Deep cleansing facial<span class="price-sub"><span class="price-extra" hidden>Aesthetic Treatments · </span>vacuum treatment for oily, acne-prone skin</span></div>
+                  <div class="price-value">68 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oxygen facial rejuvenation – basic<span class="price-sub"><span class="price-extra" hidden>Aesthetic Treatments · </span>with hyaluronic acid</span></div>
+                  <div class="price-value">72 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Oxygen facial rejuvenation – intensive<span class="price-sub"><span class="price-extra" hidden>Aesthetic Treatments · </span>with hyaluronic acid and booster – extra active ingredient concentrate</span></div>
+                  <div class="price-value">85 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Laser Treatments</h3>
+              <p class="group-note">Starting prices for 1 session; the exact price depends on the number of pulses, based on a personal consultation</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Small area<span class="price-sub price-extra" hidden>Laser Treatments, starting price per session</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Full face<span class="price-sub price-extra" hidden>Laser Treatments, starting price per session</span></div>
+                  <div class="price-value">100 000 Ft</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Laser Hair Removal</h3>
+              <p class="group-note">Starting prices for 1 session; the exact price depends on the number of pulses, based on a personal consultation</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Upper lip<span class="price-sub price-extra" hidden>Laser Hair Removal, starting price per session</span></div>
+                  <div class="price-value">50 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Chin<span class="price-sub price-extra" hidden>Laser Hair Removal, starting price per session</span></div>
+                  <div class="price-value">65 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Underarms<span class="price-sub price-extra" hidden>Laser Hair Removal, starting price per session</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Bikini line<span class="price-sub price-extra" hidden>Laser Hair Removal, starting price per session</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Knees<span class="price-sub price-extra" hidden>Laser Hair Removal, starting price per session</span></div>
+                  <div class="price-value">70 000 Ft</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Larger body area<span class="price-sub"><span class="price-extra" hidden>Laser Hair Removal, starting price per session · </span>lower legs, thighs; based on a personal consultation</span></div>
+                  <div class="price-value">individual quote</div>
+                </div>
+              </div>
+            </div>
+            <div class="price-group">
+              <h3>Additional Services</h3>
+              <div class="price-rows">
+                <div class="price-row">
+                  <div class="price-name">Medical report issued in English<span class="price-sub price-extra" hidden>Additional Services</span></div>
+                  <div class="price-value">free of charge</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Follow-up visit requested by the specialist<span class="price-sub price-extra" hidden>Additional Services</span></div>
+                  <div class="price-value">free of charge</div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Prescription renewal<span class="price-sub"><span class="price-extra" hidden>Additional Services · </span>within 3 months, without an examination</span></div>
+                  <div class="price-value">5 000 Ft<span> / item</span></div>
+                </div>
+                <div class="price-row">
+                  <div class="price-name">Gardasil 9 (HPV) vaccine administration<span class="price-sub"><span class="price-extra" hidden>Additional Services · </span>charged together with the consultation fee on the first occasion; only the administration fee applies to the 2nd and 3rd doses; the clinic will provide the dates of further doses; the price of the vaccine is not included</span></div>
+                  <div class="price-value">8 000 Ft<span> / dose</span></div>
+                </div>
+              </div>
+            </div>
+              <p class="price-empty" hidden>There is no treatment by that name in the price list. Call us: <a href="tel:+3662425054">+36 62 425 054</a></p>
+            </div>
+          </div>
+          <div class="prices-foot">
+            <p>Prices are valid until further notice. Our services are provided exclusively to natural persons. We cannot issue invoices to legal entities, such as health funds or businesses.</p>
+            <a href="../arlista.pdf" class="button button-line">Full price list (PDF, in Hungarian)</a>
           </div>
         </div>
       </section>
-      <section id="gyik">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Information</span>
-            <h2 class="section-title">
-              Frequently <em>Asked</em><br>Questions
-            </h2>
-          </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3 class="faq-q">Can I pay by bank card?</h3>
-              <p class="faq-a">
-                Yes, you can also pay by bank card at our clinic, including by
-                PayPass (contactless payment).
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Do I need to book an appointment in advance?</h3>
-              <p class="faq-a">
-                Yes, booking in advance is required. You can book online, by
-                telephone, or at the reception desk.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Who performs the examinations?</h3>
-              <p class="faq-a">
-                Examinations are personally performed by Dr. Judit Krizsa,
-                dermatologist.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Can you issue an invoice to a business?</h3>
-              <p class="faq-a">
-                We can issue invoices only to private individuals. Unfortunately,
-                we cannot issue invoices to businesses or under a health fund
-                number.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">How can I get to the clinic?</h3>
-              <p class="faq-a">
-                The clinic is at Szent István tér 13 in Szeged city centre. It is
-                easily accessible by both public transport and car. The entrance
-                is accessible.
-              </p>
-            </article>
-            <article class="faq-item">
-              <h3 class="faq-q">Where can I find the notices?</h3>
-              <p class="faq-a">
-                The privacy notice is available on the
-                <a href="GDPR.html">GDPR page</a>.
-              </p>
-            </article>
-          </div>
+      <section id="gyik" class="split wrap">
+        <h2>Frequently asked questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>Do I need to book an appointment in advance?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Yes, booking in advance is required. You can book online, by telephone, or at the reception desk.</p>
+          </details>
+          <details>
+            <summary>Can I pay by bank card?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Yes, you can also pay by bank card at our clinic, including by PayPass (contactless payment).</p>
+          </details>
+          <details>
+            <summary>Who performs the examinations?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>Examinations are personally performed by Dr. Judit Krizsa, dermatologist.</p>
+          </details>
+          <details>
+            <summary>Can you issue an invoice to a business?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>We can issue invoices only to private individuals. Unfortunately, we cannot issue invoices to businesses or under a health fund number.</p>
+          </details>
+          <details>
+            <summary>How can I get to the clinic?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>The clinic is at Szent István tér 13 in Szeged city centre. It is easily accessible by both public transport and car. The entrance is accessible.</p>
+          </details>
+          <details>
+            <summary>Where can I find the notices?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="#0f5463" stroke-width="2.5"><path d="M11 2v18M2 11h18"></path></svg></summary>
+            <p>The privacy notice is available on the <a href="GDPR.html">GDPR page</a>.</p>
+          </details>
         </div>
       </section>
-      <section id="kapcsolat">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-tag">Contact</span>
-            <h2 class="section-title">
-              Get in <em>touch</em><br>with us
-            </h2>
+      <section id="kapcsolat" class="contact">
+        <div class="wrap">
+          <div class="contact-cta">
+            <h2>Book your examination.</h2>
+            <a href="idopont.html" class="button button-teal">Book an appointment</a>
           </div>
-          <div class="contact-grid">
-            <div>
-              <div class="contact-info-block">
-                <div class="contact-label">Address</div>
-                <div class="contact-value">
-                  6721 Szeged, Szent István tér 13
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Telephone</div>
-                <div class="contact-value">
-                  <a href="tel:+3662425054">+36&nbsp;62&nbsp;425&nbsp;054</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Email</div>
-                <div class="contact-value">
-                  <a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a>
-                </div>
-              </div>
-              <div class="contact-info-block">
-                <div class="contact-label">Opening Hours</div>
-                <div class="contact-value">
-                  <table class="hours-table">
-                    <tbody>
-                      <tr data-weekday="monday">
-                        <th scope="row">Monday</th>
-                        <td>10:00 - 14:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="tuesday">
-                        <th scope="row">Tuesday</th>
-                        <td>closed</td>
-                      </tr>
-                      <tr data-weekday="wednesday">
-                        <th scope="row">Wednesday</th>
-                        <td>10:00 - 14:00</td>
-                      </tr>
-                      <tr data-weekday="thursday">
-                        <th scope="row">Thursday</th>
-                        <td>10:00 - 14:00</td>
-                      </tr>
-                      <tr data-weekday="friday">
-                        <th scope="row">Friday</th>
-                        <td>10:00 - 14:00</td>
-                      </tr>
-                      <tr data-weekday="saturday">
-                        <th scope="row">Saturday</th>
-                        <td>10:00 - 13:00</td>
-                      </tr>
-                      <tr class="closed" data-weekday="sunday">
-                        <th scope="row">Sunday</th>
-                        <td>closed</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                  <div class="hours-note">
-                    Opening hours may change. Advance booking is required.
-                  </div>
-                  <div class="timezone-notice" role="note">
-                    Notice: Opening hours are shown in Szeged time
-                    (Europe/Budapest time zone).
-                  </div>
-                </div>
-              </div>
+          <address>
+            <a href="tel:+3662425054" class="phone">+36 62 425 054</a>
+            <a href="mailto:info@borgyogyasz.at" class="mail">info@borgyogyasz.at</a>
+            <div class="where"><strong>13 Szent István tér, 6721 Szeged</strong><br>Easy to reach by public transport or car, with step-free access. Payment by cash or bank card.</div>
+            <div class="maps">
+              <a href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13" target="_blank" rel="noopener noreferrer">Apple Maps</a>
             </div>
-            <div>
-              <div class="contact-map-placeholder">
-                <img
-                  src="../rendelo.jpg"
-                  alt="Clinic"
-                  width="1448"
-                  height="1086"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <div class="map-address">Szeged, Szent István tér 13</div>
-                <div>
-                  <a href="idopont.html" class="btn-primary"
-                    >Book an Appointment</a
-                  >
-                  <div class="social-links contact-actions">
-                    <a
-                      href="https://maps.google.com/?q=6721+Szeged,+Szent+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >&#128205; Google Maps</a
-                    ><a
-                      href="https://maps.apple.com/?q=6721+Szeged,+Szt.+István+tér+13"
-                      class="social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >&#128506; Apple Maps</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </address>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="footer-logo" href="#hero">Bőrgyógyász<span>.at</span></a>
-          <p>Private dermatology care in the heart of Szeged, with personal attention and modern treatment methods.</p>
-          <span class="footer-location">6721 Szeged · Szent István tér 13</span>
-        </div>
-        <div class="footer-column">
-          <h2>Explore</h2>
-          <ul>
-            <li><a href="#magankendeles">Our clinic</a></li>
-            <li hidden><a href="#velemenyek">Reviews</a></li>
-            <li><a href="#arlista">Price list</a></li>
-            <li><a href="#gyik">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-column">
-          <h2>Contact</h2>
-          <ul>
-            <li><a href="#kapcsolat">Get in touch</a></li>
-            <li><a href="tel:+3662425054">+36 62 425 054</a></li>
-            <li><a href="mailto:info@borgyogyasz.at">info@borgyogyasz.at</a></li>
-          </ul>
-        </div>
-        <div class="footer-appointment">
-          <span class="footer-eyebrow">Your next step</span>
-          <h2>Book your dermatology appointment.</h2>
-          <a class="footer-cta" href="idopont.html">Book an appointment <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span id="copyright-year">2026</span> Bőrgyógyász.at &middot; Powered by J3RC3K</p>
+      <div class="wrap">
+        <span>© <span id="copyright-year">2026</span> Bőrgyógyász.at · Powered by J3RC3K</span>
+        <nav aria-label="Language selection">
+          <a href="../index.html" lang="hu" aria-label="Magyar">HU</a>
+          <a href="index.html" lang="en" aria-label="English" aria-current="page">EN</a>
+          <a href="../sr/index.html" lang="sr-Latn" aria-label="Srpski">SR</a>
+          <a href="../ro/index.html" lang="ro" aria-label="Română">RO</a>
+        </nav>
         <a href="GDPR.html">Privacy notice</a>
       </div>
     </footer>
